@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TinyScreenShare Privacy Policy</title>
+<meta name="description" content="Privacy policy for TinyScreenShare, a screen sharing app by SparrowLabs.">
+<style>
+  :root { --bg: #f6f4f1; --ink: #1e1c1a; --soft: #6e6862; --line: #e3ded7; --accent: #e8541a; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #1e1c1a; --ink: #f2efea; --soft: #a8a29a; --line: #38342f; --accent: #f07a45; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 16px 64px; }
+  h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 4px; }
+  h2 { font-size: 1.2rem; margin: 32px 0 8px; }
+  .meta { color: var(--soft); margin: 0 0 24px; }
+  .lang { display: flex; gap: 12px; margin: 0 0 32px; }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 56px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  th { color: var(--soft); font-weight: 600; }
+  a { color: var(--accent); }
+  .wrap { overflow-x: auto; }
+</style>
+</head>
+<body>
+<main>
+  <section id="en">
+    <h1>TinyScreenShare Privacy Policy</h1>
+    <p class="meta">Developer: SparrowLabs · App: TinyScreenShare (Android com.sparrowlabs.remotehub, iOS com.sparrowlabs.remoteHub) · Effective: December 19, 2026</p>
+    <p class="lang"><a href="#en">English</a><a href="#ko">한국어</a></p>
+
+    <p>TinyScreenShare ("the app") lets one person watch another person's phone screen live and talk while doing so. A room is opened with a 6-digit code. This policy explains what information the app handles, why, and the choices you have. The app has no account and does not ask for your name, email address or phone number, and we do not sell personal information.</p>
+
+    <h2>1. Screen video and voice</h2>
+    <p>When you share your screen (Android only), the app captures your screen with Android's screen capture permission, which you approve each time. When a session is connected, the app uses the microphone, if you allow it, so both people can talk; the MIC button stops sending your voice. Video and voice travel directly between the two devices over WebRTC, encrypted with DTLS-SRTP. They do not pass through our servers and are never recorded or stored.</p>
+
+    <h2>2. Rooms and connection setup</h2>
+    <p>To connect two devices, the app signs in to Google Firebase anonymously (a random user ID, no personal details) and writes the room code and the connection setup messages to Firebase Realtime Database. These setup messages contain network addresses (IP addresses and ports) of the two devices so they can reach each other. The room is deleted when either side leaves or the app disconnects. To find a direct path, the app also contacts Google's public STUN servers, which see your IP address.</p>
+
+    <h2>3. App settings and updates</h2>
+    <p>The app reads Firebase Remote Config to learn whether an update is required. Your settings (such as the theme) are saved only on your device.</p>
+
+    <h2>4. Advertising (Google AdMob, Android only)</h2>
+    <p>On Android the app shows ads on the home and waiting screens and, sometimes, after a session ends. Ads are never shown on the watching screen. Google AdMob may collect and use your device's advertising ID, IP address, device and app information, and ad interactions to serve, measure and, where allowed, personalize ads. See <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a>. In the European Economic Area, the United Kingdom and Switzerland, the app asks for your consent through Google's consent form before ads are requested, and you can change your choice from the home screen. The iOS version shows no ads.</p>
+
+    <div class="wrap">
+    <table>
+      <tr><th>Data</th><th>Purpose</th><th>Shared with</th></tr>
+      <tr><td>Screen video and voice</td><td>The session itself</td><td>Only the other device (direct, not stored)</td></tr>
+      <tr><td>Anonymous user ID, room code, IP addresses in connection setup</td><td>Connecting the two devices</td><td>Google Firebase (deleted when the room ends)</td></tr>
+      <tr><td>IP address</td><td>Finding a network path</td><td>Google STUN servers</td></tr>
+      <tr><td>Advertising ID, IP address, device info, ad interactions (Android)</td><td>Showing and measuring ads</td><td>Google AdMob</td></tr>
+    </table>
+    </div>
+
+    <h2>5. Children</h2>
+    <p>The app is not directed at children under 13, and we do not knowingly collect personal information from them.</p>
+
+    <h2>6. Retention and deletion</h2>
+    <p>Room data is deleted when the session ends. Settings are deleted when you clear the app's data or uninstall it. We keep no copy of your screen or voice.</p>
+
+    <h2>7. Changes</h2>
+    <p>If this policy changes, we will update this page and its effective date.</p>
+
+    <h2>8. Contact</h2>
+    <p>SparrowLabs · <a href="mailto:rockman0320+tinyscreenshare@gmail.com">rockman0320+tinyscreenshare@gmail.com</a></p>
+  </section>
+
+  <hr>
+
+  <section id="ko" lang="ko">
+    <h1>TinyScreenShare 개인정보처리방침</h1>
+    <p class="meta">개발자: SparrowLabs · 앱: TinyScreenShare (Android com.sparrowlabs.remotehub, iOS com.sparrowlabs.remoteHub) · 시행일: 2026년 12월 19일</p>
+    <p class="lang"><a href="#en">English</a><a href="#ko">한국어</a></p>
+
+    <p>TinyScreenShare(이하 "앱")는 다른 사람의 휴대전화 화면을 실시간으로 보면서 대화할 수 있는 앱입니다. 방은 6자리 번호로 엽니다. 이 방침은 앱이 어떤 정보를 왜 다루는지, 어떤 선택을 할 수 있는지 설명합니다. 앱에는 계정이 없고 이름, 이메일, 전화번호를 묻지 않으며, 개인정보를 판매하지 않습니다.</p>
+
+    <h2>1. 화면 영상과 음성</h2>
+    <p>화면을 공유하면(Android만) 앱은 매번 사용자가 허용하는 Android 화면 캡처 권한으로 화면을 캡처합니다. 연결되면 사용자가 허용한 경우 마이크를 써서 두 사람이 대화할 수 있고, MIC 버튼으로 내 음성 전송을 멈출 수 있습니다. 영상과 음성은 WebRTC로 두 기기 사이를 직접 오가며 DTLS-SRTP로 암호화됩니다. 개발자 서버를 거치지 않고, 녹화하거나 저장하지 않습니다.</p>
+
+    <h2>2. 방과 연결 준비</h2>
+    <p>두 기기를 잇기 위해 앱은 Google Firebase에 익명으로 로그인하고(개인 정보가 없는 임의의 사용자 ID) 방 번호와 연결 준비 메시지를 Firebase Realtime Database에 씁니다. 연결 준비 메시지에는 두 기기가 서로 찾아갈 수 있도록 네트워크 주소(IP 주소와 포트)가 들어 있습니다. 방은 한쪽이 나가거나 연결이 끊기면 지워집니다. 직접 연결 경로를 찾기 위해 Google 공개 STUN 서버에도 접속하며, 이 서버는 IP 주소를 봅니다.</p>
+
+    <h2>3. 앱 설정과 업데이트</h2>
+    <p>앱은 업데이트가 꼭 필요한지 알기 위해 Firebase Remote Config를 읽습니다. 설정(테마 등)은 휴대전화 안에만 저장됩니다.</p>
+
+    <h2>4. 광고 (Google AdMob, Android만)</h2>
+    <p>Android에서는 홈 화면과 대기 화면에 광고가 나오고, 세션이 끝난 뒤 가끔 전면 광고가 나옵니다. 화면을 보는 중에는 광고가 없습니다. Google AdMob은 광고를 보여 주고 측정하며, 허용된 경우 맞춤 광고를 위해 기기의 광고 ID, IP 주소, 기기·앱 정보, 광고 반응을 수집·이용할 수 있습니다. 자세한 내용은 <a href="https://policies.google.com/technologies/partner-sites?hl=ko">Google 서비스를 사용하는 사이트 또는 앱의 정보 사용 방식</a>을 참고하세요. 유럽 경제 지역, 영국, 스위스에서는 광고를 요청하기 전에 Google 동의 양식으로 동의를 받으며, 홈 화면에서 언제든 선택을 바꿀 수 있습니다. iOS 버전에는 광고가 없습니다.</p>
+
+    <div class="wrap">
+    <table>
+      <tr><th>정보</th><th>목적</th><th>제공 대상</th></tr>
+      <tr><td>화면 영상과 음성</td><td>세션 자체</td><td>상대 기기만 (직접 전송, 저장 안 함)</td></tr>
+      <tr><td>익명 사용자 ID, 방 번호, 연결 준비 메시지의 IP 주소</td><td>두 기기 연결</td><td>Google Firebase (방이 끝나면 삭제)</td></tr>
+      <tr><td>IP 주소</td><td>네트워크 경로 찾기</td><td>Google STUN 서버</td></tr>
+      <tr><td>광고 ID, IP 주소, 기기 정보, 광고 반응 (Android)</td><td>광고 표시와 측정</td><td>Google AdMob</td></tr>
+    </table>
+    </div>
+
+    <h2>5. 아동</h2>
+    <p>앱은 만 13세 미만 아동을 대상으로 하지 않으며, 아동의 개인정보를 알면서 수집하지 않습니다.</p>
+
+    <h2>6. 보관과 삭제</h2>
+    <p>방 정보는 세션이 끝나면 지워집니다. 설정은 앱 데이터를 삭제하거나 앱을 지우면 함께 지워집니다. 화면이나 음성의 사본은 보관하지 않습니다.</p>
+
+    <h2>7. 변경</h2>
+    <p>방침이 바뀌면 이 페이지와 시행일을 고칩니다.</p>
+
+    <h2>8. 문의</h2>
+    <p>SparrowLabs · <a href="mailto:rockman0320+tinyscreenshare@gmail.com">rockman0320+tinyscreenshare@gmail.com</a></p>
+  </section>
+</main>
+</body>
+</html>

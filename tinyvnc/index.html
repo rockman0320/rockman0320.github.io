@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TinyVNC — Support</title>
+<meta name="description" content="Support for TinyVNC, a small VNC viewer by SparrowLabs: contact, setup help and privacy." />
+<link rel="icon" href="icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+<style>
+  /* Same tokens as the studio home page (../index.html). */
+  :root {
+    --bg: oklch(0.985 0.004 80);
+    --ink: oklch(0.22 0.012 60);
+    --ink-2: oklch(0.42 0.012 60);
+    --ink-3: oklch(0.62 0.010 60);
+    --line: oklch(0.88 0.008 70);
+    --line-2: oklch(0.93 0.006 70);
+    --accent: oklch(0.55 0.075 55);
+    --accent-soft: oklch(0.55 0.075 55 / 0.10);
+    --sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, "Helvetica Neue", "Apple SD Gothic Neo", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --max: 860px;
+    --pad-x: clamp(16px, 4vw, 48px);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.6;
+    font-size: 16px;
+  }
+  a { color: inherit; }
+  .shell { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad-x); }
+
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding-top: 24px; padding-bottom: 24px;
+    border-bottom: 1px solid var(--line-2);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .mark { width: 22px; height: 22px; background: var(--ink); position: relative; border-radius: 2px; flex: none; }
+  .mark::after { content: ""; position: absolute; right: 3px; bottom: 3px; width: 6px; height: 6px; background: var(--accent); border-radius: 1px; }
+  .brand-name { font-weight: 600; font-size: 15px; letter-spacing: -0.01em; }
+  .brand-name .en { font-family: var(--mono); font-weight: 500; color: var(--ink-3); margin-left: 8px; font-size: 12.5px; }
+  .lang { display: flex; gap: 4px; font-family: var(--mono); font-size: 12px; }
+  .lang button {
+    font: inherit; color: var(--ink-2); background: none; cursor: pointer;
+    border: 1px solid var(--line); border-radius: 99px; padding: 5px 11px;
+  }
+  .lang button[aria-pressed="true"] { color: var(--bg); background: var(--ink); border-color: var(--ink); }
+
+  .hero { display: flex; gap: 24px; align-items: center; padding-top: 48px; padding-bottom: 40px; border-bottom: 1px solid var(--line-2); }
+  .hero img { width: 96px; height: 96px; border-radius: 22px; flex: none; box-shadow: 0 1px 3px oklch(0 0 0 / 0.12); }
+  .hero .k { font-family: var(--mono); font-size: 12px; color: var(--accent); }
+  .hero h1 { margin: 4px 0 6px; font-size: clamp(30px, 5vw, 44px); line-height: 1.1; letter-spacing: -0.03em; font-weight: 600; }
+  .hero p { margin: 0; color: var(--ink-2); }
+  .stores { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .cta {
+    font-family: var(--mono); font-size: 12px; color: var(--ink); text-decoration: none;
+    border: 1px solid var(--ink); padding: 7px 13px; border-radius: 99px; white-space: nowrap;
+  }
+  .cta:hover { background: var(--ink); color: var(--bg); }
+  .cta.off { color: var(--ink-3); border-color: var(--line); pointer-events: none; }
+  @media (max-width: 520px) {
+    .hero { flex-direction: column; align-items: flex-start; gap: 16px; padding-top: 36px; }
+    .hero img { width: 80px; height: 80px; border-radius: 18px; }
+  }
+
+  section.block { padding-top: 40px; padding-bottom: 40px; border-bottom: 1px solid var(--line-2); }
+  .label { font-family: var(--mono); font-size: 12px; color: var(--ink-3); display: flex; gap: 10px; align-items: baseline; margin-bottom: 16px; }
+  .label .num { color: var(--accent); }
+  h2 { margin: 0 0 12px; font-size: clamp(22px, 3vw, 28px); letter-spacing: -0.02em; font-weight: 600; line-height: 1.2; }
+  .muted { color: var(--ink-2); }
+  .mail {
+    display: inline-block; margin-top: 8px; font-size: clamp(16px, 2.4vw, 19px); font-weight: 500;
+    color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--accent); overflow-wrap: anywhere;
+  }
+  ul.tips { margin: 14px 0 0; padding-left: 20px; color: var(--ink-2); }
+  ul.tips li + li { margin-top: 4px; }
+
+  details { border-top: 1px solid var(--line); }
+  details:last-of-type { border-bottom: 1px solid var(--line); }
+  summary {
+    cursor: pointer; list-style: none; padding: 16px 28px 16px 0; position: relative;
+    font-weight: 600; font-size: 16.5px; letter-spacing: -0.01em;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; position: absolute; right: 4px; top: 14px; font-family: var(--mono); color: var(--accent); font-size: 18px; }
+  details[open] summary::after { content: "−"; }
+  details .a { padding: 0 0 18px; color: var(--ink-2); }
+  details .a p { margin: 0; }
+  details .a p + p { margin-top: 0.7em; }
+
+  footer {
+    padding-top: 28px; padding-bottom: 48px; font-family: var(--mono); font-size: 12px; color: var(--ink-3);
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+  }
+  footer a { text-decoration: none; }
+  footer a:hover { color: var(--ink); }
+
+  [data-lang] { display: none; }
+  html[lang="en"] [data-lang="en"], html[lang="ko"] [data-lang="ko"] { display: revert; }
+</style>
+</head>
+<body>
+<header class="shell topbar">
+  <a class="brand" href="../">
+    <span class="mark" aria-hidden="true"></span>
+    <span class="brand-name">참새연구소<span class="en">SparrowLabs</span></span>
+  </a>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-set="en">EN</button>
+    <button type="button" data-set="ko">한국어</button>
+  </div>
+</header>
+
+<main>
+  <div class="shell hero">
+    <img src="icon.png" alt="TinyVNC" />
+    <div>
+      <div class="k"><span data-lang="en">support</span><span data-lang="ko">고객 지원</span></div>
+      <h1>TinyVNC</h1>
+      <p data-lang="en">A small, fast VNC viewer: see and control your Mac, Linux PC or Raspberry Pi from your phone.</p>
+      <p data-lang="ko">작고 빠른 VNC 뷰어예요. 휴대폰에서 Mac, Linux PC, 라즈베리 파이 화면을 보고 조작해요.</p>
+      <div class="stores">
+        <!-- Replace with the store links once the listings are public. -->
+        <span class="cta off"><span data-lang="en">Google Play — coming soon</span><span data-lang="ko">Google Play — 출시 예정</span></span>
+        <span class="cta off"><span data-lang="en">App Store — coming soon</span><span data-lang="ko">App Store — 출시 예정</span></span>
+      </div>
+    </div>
+  </div>
+
+  <section class="block" id="contact">
+    <div class="shell">
+      <div class="label"><span class="num">§ 01</span><span data-lang="en">contact</span><span data-lang="ko">문의</span></div>
+      <h2 data-lang="en">Questions, bugs or ideas? Email us.</h2>
+      <h2 data-lang="ko">질문, 버그, 의견은 이메일로 보내 주세요.</h2>
+      <p class="muted" data-lang="en">SparrowLabs is a one-person studio. Every email is read and answered personally, usually within a few days.</p>
+      <p class="muted" data-lang="ko">참새연구소는 1인 스튜디오예요. 모든 메일을 직접 읽고 보통 며칠 안에 답장해 드려요.</p>
+      <a class="mail" href="mailto:rockman0320+tinyvnc@gmail.com?subject=TinyVNC">rockman0320+tinyvnc@gmail.com</a>
+      <p class="muted" style="margin:18px 0 0" data-lang="en">If you cannot connect, these help us find the cause faster:</p>
+      <p class="muted" style="margin:18px 0 0" data-lang="ko">접속이 안 되면 아래 내용이 있을 때 원인을 더 빨리 찾을 수 있어요.</p>
+      <ul class="tips" data-lang="en">
+        <li>Your phone model and OS version (e.g. iPhone 16, iOS 27)</li>
+        <li>The computer and its VNC server (e.g. macOS 27 Screen Sharing, Ubuntu 26.04 with TigerVNC)</li>
+        <li>The error message TinyVNC shows, and whether the computer is on the same Wi-Fi</li>
+      </ul>
+      <ul class="tips" data-lang="ko">
+        <li>휴대폰 모델과 OS 버전 (예: iPhone 16, iOS 27)</li>
+        <li>컴퓨터와 VNC 서버 (예: macOS 27 화면 공유, Ubuntu 26.04 + TigerVNC)</li>
+        <li>TinyVNC에 나온 오류 메시지, 컴퓨터가 같은 Wi-Fi에 있는지</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <div class="shell">
+      <div class="label"><span class="num">§ 02</span><span data-lang="en">faq</span><span data-lang="ko">자주 묻는 질문</span></div>
+
+      <details id="mac">
+        <summary><span data-lang="en">How do I set up my Mac?</span><span data-lang="ko">Mac은 어떻게 설정하나요?</span></summary>
+        <div class="a">
+          <p data-lang="en">1. Open <b>System Settings → General → Sharing</b> and turn on <b>Screen Sharing</b>.<br />2. In TinyVNC, enter the Mac's IP address or name (for example <code>studio.local</code>), and the user name and password of an account on the Mac.<br />3. If you set a VNC password in Screen Sharing's options instead, leave the user name empty and enter that password.</p>
+          <p data-lang="ko">1. <b>시스템 설정 → 일반 → 공유</b>에서 <b>화면 공유</b>를 켜요.<br />2. TinyVNC에 Mac의 IP 주소나 이름(예: <code>studio.local</code>), 그리고 Mac 계정의 사용자 이름과 비밀번호를 넣어요.<br />3. 화면 공유 옵션에서 VNC 비밀번호를 따로 정했다면 사용자 이름은 비우고 그 비밀번호를 넣어요.</p>
+        </div>
+      </details>
+
+      <details id="linux">
+        <summary><span data-lang="en">How do I set up Linux or a Raspberry Pi?</span><span data-lang="ko">Linux나 라즈베리 파이는 어떻게 설정하나요?</span></summary>
+        <div class="a">
+          <p data-lang="en">Run a VNC server such as TigerVNC, x11vnc or wayvnc, or turn on desktop sharing with VNC in your desktop's settings. On a Raspberry Pi, use <code>raspi-config</code> → Interface Options → VNC. The usual port is 5900; display <code>:1</code> is port 5901. Servers that offer only anonymous TLS are not supported: also allow VNC password authentication, or use X509 certificates.</p>
+          <p data-lang="ko">TigerVNC, x11vnc, wayvnc 같은 VNC 서버를 실행하거나, 데스크톱 설정에서 VNC 화면 공유를 켜요. 라즈베리 파이는 <code>raspi-config</code> → Interface Options → VNC에서 켜요. 기본 포트는 5900이고 디스플레이 <code>:1</code>은 5901이에요. 익명 TLS만 허용하는 서버는 지원하지 않아요. VNC 비밀번호 인증도 허용하거나 X509 인증서를 써 주세요.</p>
+        </div>
+      </details>
+
+      <details id="local-network">
+        <summary><span data-lang="en">iPhone: the connection times out on my home network.</span><span data-lang="ko">iPhone에서 집 컴퓨터에 접속하면 시간이 초과돼요.</span></summary>
+        <div class="a">
+          <p data-lang="en">TinyVNC needs the Local Network permission. Open <b>Settings → Privacy &amp; Security → Local Network</b> and turn on TinyVNC. Your phone must also be on the same Wi-Fi as the computer.</p>
+          <p data-lang="ko">TinyVNC에는 로컬 네트워크 권한이 필요해요. <b>설정 → 개인정보 보호 및 보안 → 로컬 네트워크</b>에서 TinyVNC를 켜 주세요. 휴대폰도 컴퓨터와 같은 Wi-Fi에 있어야 해요.</p>
+        </div>
+      </details>
+
+      <details id="size">
+        <summary><span data-lang="en">The text is too small. Can I make it bigger?</span><span data-lang="ko">글씨가 너무 작아요. 키울 수 있나요?</span></summary>
+        <div class="a">
+          <p data-lang="en">Pinch to zoom at any time. For servers that can resize their desktop (TigerVNC and some Linux desktops), choose a REMOTE SIZE of 150–300% in the computer's settings in TinyVNC: the server makes a desktop that fits your phone with larger text. A Mac always keeps its own screen size.</p>
+          <p data-lang="ko">언제든 두 손가락으로 확대할 수 있어요. 데스크톱 크기를 바꿀 수 있는 서버(TigerVNC, 일부 Linux 데스크톱)라면 TinyVNC의 컴퓨터 설정에서 REMOTE SIZE를 150~300%로 고르세요. 휴대폰에 맞는 크기로 글씨를 키운 데스크톱을 만들어 줘요. Mac은 항상 원래 화면 크기를 유지해요.</p>
+        </div>
+      </details>
+
+      <details id="certificate">
+        <summary><span data-lang="en">Why does TinyVNC say the certificate changed?</span><span data-lang="ko">인증서가 바뀌었다고 나와요.</span></summary>
+        <div class="a">
+          <p data-lang="en">For servers that use TLS certificates, TinyVNC remembers the certificate the first time you connect. If it changes, you are asked before connecting, because someone could be pretending to be your computer. It is normal after reinstalling the server or renewing the certificate; if you did neither, check your network first.</p>
+          <p data-lang="ko">TLS 인증서를 쓰는 서버라면 TinyVNC가 처음 접속할 때 인증서를 기억해 둬요. 인증서가 바뀌면 누군가 컴퓨터인 척할 수도 있어서 접속 전에 물어봐요. 서버를 다시 설치했거나 인증서를 갱신했다면 정상이에요. 둘 다 아니라면 먼저 네트워크를 확인해 주세요.</p>
+        </div>
+      </details>
+
+      <details id="wake">
+        <summary><span data-lang="en">Can TinyVNC turn on a sleeping computer?</span><span data-lang="ko">잠든 컴퓨터를 켤 수 있나요?</span></summary>
+        <div class="a">
+          <p data-lang="en">Yes. Add the computer's MAC address under Wake-on-LAN in its settings in TinyVNC. When it does not answer, TinyVNC wakes it and connects as soon as it is up. Wake-on-LAN must be enabled on the computer; see <a href="../tinywol/#setup">how to set it up</a>.</p>
+          <p data-lang="ko">돼요. TinyVNC의 컴퓨터 설정에서 Wake-on-LAN에 MAC 주소를 넣어 두세요. 응답하지 않으면 TinyVNC가 깨운 뒤 켜지는 대로 접속해요. 컴퓨터에서 Wake-on-LAN이 켜져 있어야 해요. <a href="../tinywol/?lang=ko#setup">설정 방법</a>을 참고하세요.</p>
+        </div>
+      </details>
+
+      <details id="ads">
+        <summary><span data-lang="en">How do I change my ad privacy choices?</span><span data-lang="ko">광고 개인정보 선택은 어떻게 바꾸나요?</span></summary>
+        <div class="a">
+          <p data-lang="en">You can limit ad tracking or reset your advertising ID in your device settings.</p>
+          <p data-lang="ko">기기 설정에서 광고 추적을 제한하거나 광고 ID를 재설정할 수 있어요.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="block" id="privacy">
+    <div class="shell">
+      <div class="label"><span class="num">§ 03</span><span data-lang="en">privacy</span><span data-lang="ko">개인정보</span></div>
+      <p class="muted" style="margin:0 0 14px" data-lang="en">No account, no sign-up. Your computers and passwords stay on your phone. Ads are served by Google AdMob.</p>
+      <p class="muted" style="margin:0 0 14px" data-lang="ko">계정도 가입도 없어요. 컴퓨터 목록과 비밀번호는 휴대폰에만 저장돼요. 광고는 Google AdMob이 보여 줘요.</p>
+      <a class="cta" href="privacy/"><span data-lang="en">Privacy policy —&gt;</span><span data-lang="ko">개인정보처리방침 —&gt;</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="shell">
+  <a href="../">참새연구소 · SparrowLabs — Seoul, KR</a>
+  <span>© 2026 참새연구소</span>
+</footer>
+
+<script>
+  // Language: ?lang=ko|en, then the browser's language; English for everything else.
+  (function () {
+    var q = new URLSearchParams(location.search).get('lang');
+    var nav = (navigator.language || 'en').toLowerCase();
+    var lang = q === 'ko' || q === 'en' ? q : (nav.indexOf('ko') === 0 ? 'ko' : 'en');
+    function set(l) {
+      document.documentElement.lang = l;
+      document.querySelectorAll('.lang button').forEach(function (b) {
+        b.setAttribute('aria-pressed', b.dataset.set === l ? 'true' : 'false');
+      });
+    }
+    document.querySelectorAll('.lang button').forEach(function (b) {
+      b.addEventListener('click', function () { set(b.dataset.set); });
+    });
+    set(lang);
+    var target = location.hash && document.querySelector('details' + location.hash);
+    if (target) target.open = true;
+  })();
+</script>
+</body>
+</html>

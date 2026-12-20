@@ -35,9 +35,13 @@ const COPY = {
     products: {
       section: 'products',
       intro: '작은 원격·네트워크 도구인 Tiny 시리즈 다섯 개와 블록 왕국 게임 두 개를 만들고 있습니다. 앞으로도 조금씩 늘려갈 계획입니다.',
+      groups: [
+        { key: 'app', label: 'apps', title: '앱', desc: 'Tiny 시리즈 — 휴대폰에서 쓰는 작은 원격·네트워크 도구' },
+        { key: 'game', label: 'games', title: '게임', desc: '블록 왕국 — 같은 세계에서 펼쳐지는 캐주얼 게임' },
+      ],
       items: [
         {
-          idx: '01 / app',
+          category: 'app',
           title: 'TinySSH',
           role: 'for developers · sysadmins',
           status: 'Google Play 출시 · App Store 출시 예정',
@@ -49,7 +53,7 @@ const COPY = {
             '언제 어디서나 손 안에서 서버를 점검하세요.',
         },
         {
-          idx: '02 / app',
+          category: 'app',
           title: 'TinyRDP',
           role: 'for Windows PC users',
           status: '출시 준비 중 · Google Play · App Store',
@@ -61,7 +65,7 @@ const COPY = {
             '잠든 PC는 Wake-on-LAN으로 깨운 뒤 바로 접속합니다.',
         },
         {
-          idx: '03 / app',
+          category: 'app',
           title: 'TinyVNC',
           role: 'for Mac · Linux · Raspberry Pi',
           status: '출시 준비 중 · Google Play · App Store',
@@ -73,7 +77,7 @@ const COPY = {
             '휴대폰에 맞춰 글씨를 키운 화면을 만들어 줍니다.',
         },
         {
-          idx: '04 / app',
+          category: 'app',
           title: 'TinyWOL',
           role: 'for home lab · PC users',
           status: '출시 준비 중 · Google Play · App Store',
@@ -84,7 +88,7 @@ const COPY = {
             '등록한 컴퓨터가 켜져 있는지 꺼져 있는지도 한눈에 보여 줍니다.',
         },
         {
-          idx: '05 / app',
+          category: 'app',
           title: 'TinyScreenShare',
           role: 'for families · helpers',
           status: 'Google Play 출시 · App Store 출시 예정',
@@ -96,7 +100,7 @@ const COPY = {
             '“엄마, 거기 버튼 눌러봐”라고 말로만 설명할 필요가 없어집니다. (옛 이름 RemoteHub)',
         },
         {
-          idx: '06 / game',
+          category: 'game',
           title: 'Piece Out',
           role: 'for puzzle lovers',
           status: 'Google Play · App Store 출시',
@@ -108,7 +112,7 @@ const COPY = {
             '누구나 바로 시작할 수 있지만 갈수록 머리를 쓰게 됩니다.',
         },
         {
-          idx: '07 / game',
+          category: 'game',
           title: 'Tangle Defense',
           role: 'for idle game fans',
           status: '출시 준비 중 · Google Play · App Store',
@@ -201,9 +205,13 @@ const COPY = {
     products: {
       section: 'products',
       intro: 'Five small remote and network tools in the Tiny series, plus two Block Kingdom games—with more to come over time.',
+      groups: [
+        { key: 'app', label: 'apps', title: 'Apps', desc: 'The Tiny series — small remote and network tools for your phone' },
+        { key: 'game', label: 'games', title: 'Games', desc: 'Block Kingdom — casual games set in one shared world' },
+      ],
       items: [
         {
-          idx: '01 / app',
+          category: 'app',
           title: 'TinySSH',
           role: 'for developers · sysadmins',
           status: 'On Google Play · App Store coming soon',
@@ -215,7 +223,7 @@ const COPY = {
             'Check on your machines from the palm of your hand, anywhere.',
         },
         {
-          idx: '02 / app',
+          category: 'app',
           title: 'TinyRDP',
           role: 'for Windows PC users',
           status: 'Coming soon · Google Play · App Store',
@@ -227,7 +235,7 @@ const COPY = {
             'and can wake a sleeping PC with Wake-on-LAN before connecting.',
         },
         {
-          idx: '03 / app',
+          category: 'app',
           title: 'TinyVNC',
           role: 'for Mac · Linux · Raspberry Pi',
           status: 'Coming soon · Google Play · App Store',
@@ -239,7 +247,7 @@ const COPY = {
             'it makes a desktop that fits your phone, with larger text.',
         },
         {
-          idx: '04 / app',
+          category: 'app',
           title: 'TinyWOL',
           role: 'for home lab · PC users',
           status: 'Coming soon · Google Play · App Store',
@@ -250,7 +258,7 @@ const COPY = {
             'and shows at a glance which of them are on.',
         },
         {
-          idx: '05 / app',
+          category: 'app',
           title: 'TinyScreenShare',
           role: 'for families · helpers',
           status: 'On Google Play · App Store coming soon',
@@ -262,7 +270,7 @@ const COPY = {
             'No more “Mom, tap that button there.” (Formerly RemoteHub.)',
         },
         {
-          idx: '06 / game',
+          category: 'game',
           title: 'Piece Out',
           role: 'for puzzle lovers',
           status: 'On Google Play · App Store',
@@ -274,7 +282,7 @@ const COPY = {
             'Easy to pick up, and it keeps you thinking.',
         },
         {
-          idx: '07 / game',
+          category: 'game',
           title: 'Tangle Defense',
           role: 'for idle game fans',
           status: 'Coming soon · Google Play · App Store',

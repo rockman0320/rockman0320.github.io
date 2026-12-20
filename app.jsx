@@ -77,11 +77,21 @@ function Products({ t }) {
           <div className="body-text" style={{ marginBottom: 28 }}>
             <p className="muted">{t.products.intro}</p>
           </div>
-          {t.products.items.map((p, i) => (
+          {t.products.groups.map((g) => {
+            const items = t.products.items.filter((p) => p.category === g.key);
+            return (
+              <div key={g.key} id={g.label} className="product-group">
+                <div className="group-head">
+                  <h3 className="group-title">
+                    {g.title}<span className="count">{String(items.length).padStart(2, '0')}</span>
+                  </h3>
+                  <p className="group-desc">{g.desc}</p>
+                </div>
+                {items.map((p, i) => (
             <article key={i} className="product">
-              <div className="idx"><span className="dot" />{p.idx}</div>
+              <div className="idx"><span className="dot" />{String(i + 1).padStart(2, '0')} / {g.key}</div>
               <div>
-                <h3 className="title">{p.title}</h3>
+                <h4 className="title">{p.title}</h4>
                 <div className="role">{p.role}</div>
                 <div className="status">{p.status}</div>
                 {p.href && (
@@ -92,7 +102,10 @@ function Products({ t }) {
               </div>
               <p className="copy">{p.copy}</p>
             </article>
-          ))}
+                ))}
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

@@ -230,6 +230,34 @@
     align-items: start;
   }
   .product:last-child { border-bottom: 1px solid var(--line); }
+  .product-group + .product-group { margin-top: calc(64px * var(--density-scale)); }
+  .group-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 20px;
+    padding-bottom: 18px;
+    scroll-margin-top: 24px;
+  }
+  .group-title {
+    margin: 0;
+    font-size: clamp(20px, 2vw, 24px);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+  .group-title .count {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--accent);
+    margin-left: 10px;
+    vertical-align: super;
+  }
+  .group-desc {
+    margin: 0;
+    font-size: 14.5px;
+    color: var(--ink-3);
+  }
   @media (max-width: 760px) {
     .product { grid-template-columns: 1fr; gap: 18px; padding: 28px 0; }
   }

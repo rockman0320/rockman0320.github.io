@@ -6,16 +6,17 @@ const COPY = {
     brand: { ko: '참새연구소', en: 'SparrowLabs' },
     nav: { about: 'about', products: 'products', notes: 'notes', contact: 'contact' },
     hero: {
-      tagline: 'small tools, real life.',
-      titleA: '일상의 작은 불편함을',
-      titleB: '푸는',
-      titleAccent: '실용적인',
-      titleC: '소프트웨어.',
+      tagline: 'small tools, small breaks.',
+      titleA: '불편함을 덜어 주는 도구,',
+      titleB: '잠깐',
+      titleAccent: '쉬어 가는',
+      titleC: '게임.',
       lede:
-        '참새연구소는 거창한 문제보다 매일 마주치는 사소한 마찰을 줄이는 ' +
-        '모바일 앱을 만드는 1인 소프트웨어 스튜디오입니다. 기획부터 개발, 배포까지 혼자 합니다.',
+        '참새연구소는 매일 마주치는 사소한 불편함을 줄이는 도구 앱과, ' +
+        '짧은 틈에 가볍게 즐기는 모바일 게임을 만드는 1인 소프트웨어 스튜디오입니다. 기획부터 개발, 배포까지 혼자 합니다.',
       meta: [
         { k: 'studio', v: 'SparrowLabs' },
+        { k: 'makes', v: '앱 · 게임' },
         { k: 'established', v: '2026' },
         { k: 'based in', v: 'Seoul, KR' },
         { k: 'focus', v: 'iOS · Android' },
@@ -25,11 +26,11 @@ const COPY = {
       section: 'about',
       paragraphs: [
         '참새는 작지만 어디에나 있고, 사람 곁에 가장 가까이 있는 새입니다. ' +
-          '참새연구소는 그 이름처럼 크고 거창한 문제보다 일상에서 자주 마주치는 ' +
-          '작고 소소한 불편함을 해결하는 소프트웨어를 만듭니다.',
+          '참새연구소도 그 이름처럼 크고 거창한 것보다 일상 가까이에 있는 작은 것을 만듭니다. ' +
+          '자주 마주치는 불편함을 덜어 주는 도구, 그리고 짧은 틈에 마음 편히 즐기는 게임입니다.',
         '소프트웨어 엔지니어로 오래 일해왔고, 직접 겪은 불편함을 직접 고치는 방식으로 ' +
-          '참새연구소를 시작했습니다. 1인 스튜디오로 운영하며, 도구 하나하나를 천천히, ' +
-          '그러나 끝까지 다듬는 것을 지향합니다.',
+          '참새연구소를 시작했고, 지금은 게임도 함께 만듭니다. 1인 스튜디오로 운영하며, ' +
+          '앱과 게임 하나하나를 천천히, 그러나 끝까지 다듬는 것을 지향합니다.',
       ],
     },
     products: {
@@ -138,7 +139,7 @@ const COPY = {
     },
     contact: {
       section: 'contact',
-      titleA: '앱을 써보고,',
+      titleA: '앱이나 게임을 해 보고,',
       titleB: '짧게라도 의견을 들려주세요.',
       paragraph:
         '버그 제보, 기능 제안, 협업 문의 모두 환영합니다. ' +
@@ -152,7 +153,7 @@ const COPY = {
         },
         {
           k: '// newsletter',
-          v: '신규 앱 출시 알림 — 준비 중',
+          v: '새 앱 · 게임 출시 알림 — 준비 중',
           cta: 'subscribe —>',
           disabled: true,
         },
@@ -175,17 +176,18 @@ const COPY = {
     brand: { ko: 'SparrowLabs', en: '참새연구소' },
     nav: { about: 'about', products: 'products', notes: 'notes', contact: 'contact' },
     hero: {
-      tagline: 'small tools, real life.',
-      titleA: 'Practical software',
-      titleB: 'for the small',
-      titleAccent: 'frictions',
-      titleC: 'of daily life.',
+      tagline: 'small tools, small breaks.',
+      titleA: 'Tools for daily frictions,',
+      titleB: 'games for a',
+      titleAccent: 'short',
+      titleC: 'break.',
       lede:
-        'SparrowLabs is a one-person software studio that builds mobile apps to ' +
-        'smooth over the small, everyday frictions—rather than chase grand problems. ' +
+        'SparrowLabs is a one-person software studio that makes utility apps to ' +
+        'smooth over small, everyday frictions, and mobile games to enjoy in the short gaps of the day. ' +
         'Planning, development, and release are done by one person.',
       meta: [
         { k: 'studio', v: 'SparrowLabs' },
+        { k: 'makes', v: 'Apps · Games' },
         { k: 'established', v: '2026' },
         { k: 'based in', v: 'Seoul, KR' },
         { k: 'focus', v: 'iOS · Android' },
@@ -195,11 +197,12 @@ const COPY = {
       section: 'about',
       paragraphs: [
         'A sparrow is small, but it’s everywhere—the bird that lives closest to people. ' +
-          'Like its namesake, SparrowLabs builds software that addresses the small, ' +
-          'ordinary inconveniences of daily life rather than grand problems.',
+          'Like its namesake, SparrowLabs makes small things that sit close to daily life ' +
+          'rather than chase grand problems: tools that ease everyday inconveniences, ' +
+          'and games to relax with in a spare moment.',
         'I’ve worked as a software engineer for a long time, and started SparrowLabs ' +
-          'by fixing the frictions I’d personally felt. As a one-person studio, I take ' +
-          'my time to polish each tool—slowly, but all the way through.',
+          'by fixing the frictions I’d personally felt; these days I make games too. ' +
+          'As a one-person studio, I take my time to polish each app and game—slowly, but all the way through.',
       ],
     },
     products: {
@@ -308,7 +311,7 @@ const COPY = {
     },
     contact: {
       section: 'contact',
-      titleA: 'Try the apps,',
+      titleA: 'Try an app or a game,',
       titleB: 'and share a thought—even a brief one.',
       paragraph:
         'Bug reports, feature requests, partnership inquiries—all welcome. ' +
@@ -322,7 +325,7 @@ const COPY = {
         },
         {
           k: '// newsletter',
-          v: 'New app launch alerts — in progress',
+          v: 'New app & game launch alerts — in progress',
           cta: 'subscribe —>',
           disabled: true,
         },

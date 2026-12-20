@@ -34,13 +34,15 @@ const COPY = {
     },
     products: {
       section: 'products',
-      intro: '현재 네 개의 앱을 만들고 있으며, 앞으로 조금씩 늘려갈 계획입니다.',
+      intro: '작은 원격·네트워크 도구인 Tiny 시리즈 다섯 개와 블록 왕국 게임 두 개를 만들고 있습니다. 앞으로도 조금씩 늘려갈 계획입니다.',
       items: [
         {
           idx: '01 / app',
           title: 'TinySSH',
           role: 'for developers · sysadmins',
-          status: '개발 · Google Play출시',
+          status: 'Google Play 출시 · App Store 출시 예정',
+          href: 'tinyssh/',
+          link: '지원 페이지 —>',
           copy:
             '모바일에서 SSH 터미널에 빠르게 접속할 수 있는 앱. ' +
             '간결한 UI로 서버 연결의 번거로움을 줄였습니다. ' +
@@ -48,19 +50,56 @@ const COPY = {
         },
         {
           idx: '02 / app',
-          title: 'RemoteHub',
-          role: 'for families · helpers',
-          status: '개발 중 · 출시 예정',
+          title: 'TinyRDP',
+          role: 'for Windows PC users',
+          status: '출시 준비 중 · Google Play · App Store',
+          href: 'tinyrdp/?lang=ko',
+          link: '지원 페이지 —>',
           copy:
-            '가족이나 지인의 스마트폰 화면을 원격으로 보며 통화할 수 있는 앱. ' +
-            '“엄마, 거기 버튼 눌러봐”라고 말할 필요가 없어집니다. ' +
-            '기술에 익숙하지 않은 가족을 곁에서 도와주고 싶은 모든 사람을 위한 도구.',
+            '휴대폰에서 집이나 회사의 Windows PC를 그대로 쓰는 원격 데스크톱(RDP) 앱. ' +
+            '처음 접속할 때 PC의 인증서를 기억해 두고 안전하게 연결하며, ' +
+            '잠든 PC는 Wake-on-LAN으로 깨운 뒤 바로 접속합니다.',
         },
         {
-          idx: '03 / game',
+          idx: '03 / app',
+          title: 'TinyVNC',
+          role: 'for Mac · Linux · Raspberry Pi',
+          status: '출시 준비 중 · Google Play · App Store',
+          href: 'tinyvnc/?lang=ko',
+          link: '지원 페이지 —>',
+          copy:
+            'Mac, Linux PC, 라즈베리 파이 화면을 휴대폰에서 보고 조작하는 VNC 뷰어. ' +
+            'macOS 화면 공유에 바로 연결되고, 데스크톱 크기를 바꿀 수 있는 서버라면 ' +
+            '휴대폰에 맞춰 글씨를 키운 화면을 만들어 줍니다.',
+        },
+        {
+          idx: '04 / app',
+          title: 'TinyWOL',
+          role: 'for home lab · PC users',
+          status: '출시 준비 중 · Google Play · App Store',
+          href: 'tinywol/?lang=ko',
+          link: '지원 페이지 —>',
+          copy:
+            '탭 한 번으로 휴대폰에서 집의 컴퓨터를 켜는 Wake-on-LAN 리모컨. ' +
+            '등록한 컴퓨터가 켜져 있는지 꺼져 있는지도 한눈에 보여 줍니다.',
+        },
+        {
+          idx: '05 / app',
+          title: 'TinyScreenShare',
+          role: 'for families · helpers',
+          status: 'Google Play 출시 · App Store 출시 예정',
+          href: 'tinyscreenshare/#ko',
+          link: '지원 페이지 —>',
+          copy:
+            '6자리 번호 하나로 안드로이드 폰 화면을 다른 폰에서 실시간으로 보며 대화하는 앱. ' +
+            '계정도 친구 등록도 필요 없습니다. ' +
+            '“엄마, 거기 버튼 눌러봐”라고 말로만 설명할 필요가 없어집니다. (옛 이름 RemoteHub)',
+        },
+        {
+          idx: '06 / game',
           title: 'Piece Out',
           role: 'for puzzle lovers',
-          status: 'Google Play 출시 · App Store 출시 예정',
+          status: 'Google Play · App Store 출시',
           href: 'pieceout/?lang=ko',
           link: '지원 페이지 —>',
           copy:
@@ -69,7 +108,7 @@ const COPY = {
             '누구나 바로 시작할 수 있지만 갈수록 머리를 쓰게 됩니다.',
         },
         {
-          idx: '04 / game',
+          idx: '07 / game',
           title: 'Tangle Defense',
           role: 'for idle game fans',
           status: '출시 준비 중 · Google Play · App Store',
@@ -161,13 +200,15 @@ const COPY = {
     },
     products: {
       section: 'products',
-      intro: 'Four apps so far, with more to come over time.',
+      intro: 'Five small remote and network tools in the Tiny series, plus two Block Kingdom games—with more to come over time.',
       items: [
         {
           idx: '01 / app',
           title: 'TinySSH',
           role: 'for developers · sysadmins',
-          status: 'Available on Google Play',
+          status: 'On Google Play · App Store coming soon',
+          href: 'tinyssh/',
+          link: 'support —>',
           copy:
             'A mobile SSH terminal app for quick server access. ' +
             'A clean UI removes the friction of getting on a server. ' +
@@ -175,19 +216,56 @@ const COPY = {
         },
         {
           idx: '02 / app',
-          title: 'RemoteHub',
-          role: 'for families · helpers',
-          status: 'Coming soon to Google Play',
+          title: 'TinyRDP',
+          role: 'for Windows PC users',
+          status: 'Coming soon · Google Play · App Store',
+          href: 'tinyrdp/?lang=en',
+          link: 'support —>',
           copy:
-            'View a family member or friend’s phone screen remotely while on a call. ' +
-            'No more “Mom, tap that button there.” ' +
-            'A tool for anyone helping people who aren’t comfortable with technology.',
+            'A small, fast Remote Desktop (RDP) app for using your Windows PC from your phone. ' +
+            'It remembers each PC’s certificate for safe connections, ' +
+            'and can wake a sleeping PC with Wake-on-LAN before connecting.',
         },
         {
-          idx: '03 / game',
+          idx: '03 / app',
+          title: 'TinyVNC',
+          role: 'for Mac · Linux · Raspberry Pi',
+          status: 'Coming soon · Google Play · App Store',
+          href: 'tinyvnc/?lang=en',
+          link: 'support —>',
+          copy:
+            'A VNC viewer to see and control your Mac, Linux PC or Raspberry Pi from your phone. ' +
+            'It works with macOS Screen Sharing out of the box, and on servers that can resize ' +
+            'it makes a desktop that fits your phone, with larger text.',
+        },
+        {
+          idx: '04 / app',
+          title: 'TinyWOL',
+          role: 'for home lab · PC users',
+          status: 'Coming soon · Google Play · App Store',
+          href: 'tinywol/?lang=en',
+          link: 'support —>',
+          copy:
+            'A Wake-on-LAN remote that turns on your computers from your phone with one tap, ' +
+            'and shows at a glance which of them are on.',
+        },
+        {
+          idx: '05 / app',
+          title: 'TinyScreenShare',
+          role: 'for families · helpers',
+          status: 'On Google Play · App Store coming soon',
+          href: 'tinyscreenshare/',
+          link: 'support —>',
+          copy:
+            'Watch an Android phone’s screen live from another phone and talk, with just a 6-digit code. ' +
+            'No account, no friend list. ' +
+            'No more “Mom, tap that button there.” (Formerly RemoteHub.)',
+        },
+        {
+          idx: '06 / game',
           title: 'Piece Out',
           role: 'for puzzle lovers',
-          status: 'On Google Play · App Store coming soon',
+          status: 'On Google Play · App Store',
           href: 'pieceout/?lang=en',
           link: 'support —>',
           copy:
@@ -196,7 +274,7 @@ const COPY = {
             'Easy to pick up, and it keeps you thinking.',
         },
         {
-          idx: '04 / game',
+          idx: '07 / game',
           title: 'Tangle Defense',
           role: 'for idle game fans',
           status: 'Coming soon · Google Play · App Store',

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Piece Out — Support</title>
-<meta name="description" content="Support for Piece Out, a 3D arrow block puzzle by SparrowLabs: contact, purchases, cloud save and privacy." />
+<title>Piece Out — 3D Arrow Puzzle by SparrowLabs</title>
+<meta name="description" content="Piece Out is a relaxing 3D arrow puzzle by SparrowLabs: turn the puzzle, find the order and slide every block free across 960 stages. Screenshots, how to play, support and privacy." />
 <link rel="icon" href="icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -107,6 +107,31 @@
 
   [data-lang] { display: none; }
   html[lang="en"] [data-lang="en"], html[lang="ko"] [data-lang="ko"] { display: revert; }
+
+  /* Game sections */
+  .lead p { margin: 0; color: var(--ink-2); max-width: 680px; }
+  .lead p + p { margin-top: 0.8em; }
+  .gallery {
+    display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
+    margin: 28px calc(-1 * var(--pad-x)) 0; padding: 4px var(--pad-x) 14px;
+    scrollbar-width: thin; outline: none;
+  }
+  .gallery img {
+    flex: none; width: clamp(180px, 26vw, 230px); height: auto; scroll-snap-align: start;
+    border-radius: 16px; box-shadow: 0 1px 3px oklch(0 0 0 / 0.12), 0 6px 18px oklch(0 0 0 / 0.06);
+    background: var(--line-2);
+  }
+  .hint { margin: 4px 0 0; font-family: var(--mono); font-size: 12px; color: var(--ink-3); }
+  .items { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 20px; }
+  .items .item { background: var(--bg); padding: 20px 22px; }
+  .items h3 { margin: 0 0 6px; font-size: 16.5px; letter-spacing: -0.01em; }
+  .items p { margin: 0; color: var(--ink-2); font-size: 15px; }
+  .items .item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  @media (max-width: 640px) { .items { grid-template-columns: 1fr; } }
+  .jump { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 18px; font-family: var(--mono); font-size: 12px; }
+  .jump a { color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--line); }
+  .jump a:hover { color: var(--ink); border-color: var(--accent); }
+  section.block { scroll-margin-top: 8px; }
 </style>
 </head>
 <body>
@@ -125,7 +150,7 @@
   <div class="shell hero">
     <img src="icon.png" alt="Piece Out" />
     <div>
-      <div class="k"><span data-lang="en">support</span><span data-lang="ko">고객 지원</span></div>
+      <div class="k"><span data-lang="en">3D arrow puzzle</span><span data-lang="ko">3D 화살표 퍼즐</span></div>
       <h1><span data-lang="en">Piece Out</span><span data-lang="ko">피스 아웃</span></h1>
       <p data-lang="en">A relaxing 3D puzzle: slide blocks out the way their arrows point, one by one.</p>
       <p data-lang="ko">3D 블록을 화살표 방향으로 하나씩 빼내는 힐링 퍼즐이에요.</p>
@@ -133,12 +158,53 @@
         <a class="cta" href="https://play.google.com/store/apps/details?id=com.sparrowlabs.arrowsrev">Google Play —&gt;</a>
         <a class="cta" href="https://apps.apple.com/app/id6840254684">App Store —&gt;</a>
       </div>
+      <nav class="jump"><a href="#game"><span data-lang="en">the game</span><span data-lang="ko">게임 소개</span></a><a href="#howto"><span data-lang="en">how to play</span><span data-lang="ko">하는 법</span></a><a href="#contact"><span data-lang="en">contact</span><span data-lang="ko">문의</span></a><a href="#faq"><span data-lang="en">faq</span><span data-lang="ko">자주 묻는 질문</span></a><a href="#privacy"><span data-lang="en">privacy</span><span data-lang="ko">개인정보</span></a></nav>
     </div>
   </div>
 
+  <section class="block" id="game">
+    <div class="shell">
+      <div class="label"><span class="num">§ 01</span><span data-lang="en">the game</span><span data-lang="ko">게임 소개</span></div>
+      <h2 data-lang="en">Turn it, find the order, slide every block free.</h2>
+      <h2 data-lang="ko">돌려 보고, 순서를 찾고, 블록을 쏙 빼내요.</h2>
+      <div data-lang="en" class="lead"><p>Piece Out is a relaxing 3D puzzle game. Each stage is an animal or object built from blocks, and every block carries an arrow. Tap a block and it slides out the way its arrow points—unless something is in the way. Turn the puzzle around, find the right order and take the whole thing apart.</p><p>Anyone can start in seconds, but later stages hide blocks deep inside and ask for real thinking. It is set in the Block Kingdom, the same world as Tangle Defense, with the same four heroes.</p></div>
+      <div data-lang="ko" class="lead"><p>피스 아웃은 차분하게 즐기는 3D 퍼즐 게임이에요. 스테이지마다 블록으로 만든 동물이나 물건이 있고, 블록마다 화살표가 그려져 있어요. 블록을 탭하면 화살표 방향으로 미끄러져 빠져나가요. 앞이 막혀 있지만 않다면요. 퍼즐을 이리저리 돌려 보며 빼는 순서를 찾아 전부 해체해 보세요.</p><p>누구나 바로 시작할 수 있지만, 뒤로 갈수록 블록이 안쪽 깊이 숨어 있어 제대로 머리를 쓰게 돼요. 《탱글 디펜스》와 같은 블록 왕국 이야기로, 같은 네 영웅이 함께해요.</p></div>
+      <div class="gallery" tabindex="0">
+        <img class="shot" data-shot="play" src="shots/en/play.webp" width="480" height="1043" alt="Tap to slide each block out the way it points" />
+        <img class="shot" data-shot="boss" src="shots/en/boss.webp" width="480" height="1043" alt="960 stages in 12 themed worlds" />
+        <img class="shot" data-shot="diorama" src="shots/en/diorama.webp" width="480" height="1043" alt="Bring the worlds back to life" />
+        <img class="shot" data-shot="heroes" src="shots/en/heroes.webp" width="480" height="1043" loading="lazy" alt="Pick your hero from four cute friends" />
+        <img class="shot" data-shot="music" src="shots/en/music.webp" width="480" height="1043" loading="lazy" alt="Solve puzzles to upbeat music" />
+        <img class="shot" data-shot="daily" src="shots/en/daily.webp" width="480" height="1043" loading="lazy" alt="A new puzzle and missions every day" />
+      </div>
+      <p data-lang="en" class="hint">Screenshots from the iPhone version</p>
+      <p data-lang="ko" class="hint">iPhone 화면</p>
+    </div>
+  </section>
+
+  <section class="block" id="howto">
+    <div class="shell">
+      <div class="label"><span class="num">§ 02</span><span data-lang="en">how to play</span><span data-lang="ko">하는 법</span></div>
+      <h2 data-lang="en">Four rules, endless puzzles</h2>
+      <h2 data-lang="ko">규칙은 넷, 퍼즐은 끝없이</h2>
+      <div data-lang="en"><div class="items"><div class="item"><h3>1 · Tap a block</h3><p>It slides out the way its arrow points.</p></div><div class="item"><h3>2 · Mind the way out</h3><p>If another block is in the way, it bumps and you lose a heart.</p></div><div class="item"><h3>3 · Turn and zoom</h3><p>Rotate and zoom to find the blocks hidden inside.</p></div><div class="item"><h3>4 · Clear them all</h3><p>Take out every block to win. The faster you finish, the more stars you earn.</p></div></div></div>
+      <div data-lang="ko"><div class="items"><div class="item"><h3>1 · 블록을 탭해요</h3><p>화살표 방향으로 미끄러져 빠져나가요.</p></div><div class="item"><h3>2 · 앞을 살펴요</h3><p>다른 블록에 막혀 있으면 부딪혀서 하트가 줄어요.</p></div><div class="item"><h3>3 · 돌리고 확대해요</h3><p>화면을 돌리고 확대해서 안쪽에 숨은 블록을 찾아요.</p></div><div class="item"><h3>4 · 모두 빼면 클리어</h3><p>블록을 모두 빼면 클리어! 빨리 깰수록 별을 더 받아요.</p></div></div></div>
+    </div>
+  </section>
+
+  <section class="block" id="features">
+    <div class="shell">
+      <div class="label"><span class="num">§ 03</span><span data-lang="en">what’s inside</span><span data-lang="ko">즐길 거리</span></div>
+      <h2 data-lang="en">Plenty to take apart</h2>
+      <h2 data-lang="ko">해체할 것이 가득</h2>
+      <div data-lang="en"><div class="items"><div class="item"><h3>960 stages, 12 worlds</h3><p>Home goods, zoo, sea, desserts, farm, forest, city, jungle, dinosaurs, polar lands, space and castle. Take apart tigers, whales, cakes, a T. rex and rockets across four tiers, from Easy to Hell.</p></div><div class="item"><h3>Worlds that come back to life</h3><p>Every puzzle you solve becomes a figure in its world’s diorama. Animals breathe and hop, make their own sound when tapped, and turn silver, gold and crystal as you climb the tiers.</p></div><div class="item"><h3>Heroes and style</h3><p>Play as Arro, Rin, Pip or Kit, dress them in over 30 costumes—hats, headphones, capes, wings—and leave sparkle, petal or rainbow trails behind escaping blocks.</p></div><div class="item"><h3>Music to solve to</h3><p>Pick upbeat tracks and listen while you puzzle.</p></div><div class="item"><h3>Something new every day</h3><p>A daily puzzle that everyone in the world plays, streak rewards, daily missions and a free chest.</p></div><div class="item"><h3>Challenges and helpers</h3><p>Boss stages, Perfect stages where one mistake ends the run, Star Powers earned with stars, and hints, shields and hammers for when you get stuck.</p></div></div></div>
+      <div data-lang="ko"><div class="items"><div class="item"><h3>960개 스테이지, 12개 월드</h3><p>생활용품, 동물원, 바다, 디저트, 농장, 숲, 도시, 정글, 공룡, 극지방, 우주, 성. 호랑이, 고래, 케이크, 티라노사우루스, 로켓까지 쉬움부터 지옥까지 4단계 난이도로 해체해요.</p></div><div class="item"><h3>되살아나는 세계</h3><p>다 푼 퍼즐은 피규어가 되어 월드 디오라마를 채워요. 동물은 숨 쉬고 폴짝 뛰고 탭하면 저마다의 소리를 내며, 난이도가 오를수록 은빛, 금빛, 크리스탈로 빛나요.</p></div><div class="item"><h3>영웅과 꾸미기</h3><p>아로, 린, 핍, 킷 중에서 영웅을 고르고, 모자, 헤드폰, 망토, 날개 등 30종이 넘는 코스튬으로 꾸며요. 빠져나가는 블록 뒤에는 반짝이, 꽃잎, 무지개 트레일이 남아요.</p></div><div class="item"><h3>음악과 함께</h3><p>신나는 음악을 골라 들으며 퍼즐을 풀어요.</p></div><div class="item"><h3>매일 새로운 퍼즐</h3><p>전 세계가 같은 퍼즐을 푸는 일일 퍼즐, 연속 출석 보상, 일일 미션과 무료 상자가 기다려요.</p></div><div class="item"><h3>도전과 도움</h3><p>보스 스테이지와 실수 없이 깨야 하는 퍼펙트 스테이지, 별을 모아 얻는 영구 강화 별의 힘, 막힐 때 도와주는 힌트·방패·해머가 있어요.</p></div></div></div>
+    </div>
+  </section>
+
   <section class="block" id="contact">
     <div class="shell">
-      <div class="label"><span class="num">§ 01</span><span data-lang="en">contact</span><span data-lang="ko">문의</span></div>
+      <div class="label"><span class="num">§ 04</span><span data-lang="en">contact</span><span data-lang="ko">문의</span></div>
       <h2 data-lang="en">Questions, bugs or ideas? Email us.</h2>
       <h2 data-lang="ko">질문, 버그, 의견은 이메일로 보내 주세요.</h2>
       <p class="muted" data-lang="en">SparrowLabs is a one-person studio. Every email is read and answered personally, usually within a few days.</p>
@@ -161,7 +227,7 @@
 
   <section class="block" id="faq">
     <div class="shell">
-      <div class="label"><span class="num">§ 02</span><span data-lang="en">faq</span><span data-lang="ko">자주 묻는 질문</span></div>
+      <div class="label"><span class="num">§ 05</span><span data-lang="en">faq</span><span data-lang="ko">자주 묻는 질문</span></div>
 
       <details id="restore">
         <summary><span data-lang="en">I bought Remove Ads. How do I get it back on a new device?</span><span data-lang="ko">광고 제거를 샀어요. 새 기기에서는 어떻게 되살리나요?</span></summary>
@@ -211,7 +277,7 @@
 
   <section class="block" id="privacy">
     <div class="shell">
-      <div class="label"><span class="num">§ 03</span><span data-lang="en">privacy</span><span data-lang="ko">개인정보</span></div>
+      <div class="label"><span class="num">§ 06</span><span data-lang="en">privacy</span><span data-lang="ko">개인정보</span></div>
       <p class="muted" style="margin:0 0 14px" data-lang="en">What the game collects, why, and the choices you have.</p>
       <p class="muted" style="margin:0 0 14px" data-lang="ko">게임이 무엇을 왜 수집하는지, 어떤 선택을 할 수 있는지 적어 두었어요.</p>
       <a class="cta" href="https://rockman0320.github.io/pieceout-policy/"><span data-lang="en">Privacy policy —&gt;</span><span data-lang="ko">개인정보처리방침 —&gt;</span></a>
@@ -230,8 +296,15 @@
     var q = new URLSearchParams(location.search).get('lang');
     var nav = (navigator.language || 'en').toLowerCase();
     var lang = q === 'ko' || q === 'en' ? q : (nav.indexOf('ko') === 0 ? 'ko' : 'en');
+    var CAPS = {"en": {"play": "Tap to slide each block out the way it points", "boss": "960 stages in 12 themed worlds", "diorama": "Bring the worlds back to life", "heroes": "Pick your hero from four cute friends", "music": "Solve puzzles to upbeat music", "daily": "A new puzzle and missions every day"}, "ko": {"play": "화살표 방향으로 쏙! 블록을 하나씩 빼내요", "boss": "960개 스테이지 12개 테마 월드", "diorama": "다 푼 퍼즐로 세계를 되살려요", "heroes": "귀여운 영웅 넷과 함께 떠나요", "music": "신나는 음악을 들으며 퍼즐을 맞춰 보세요", "daily": "매일 새로운 퍼즐과 미션이 기다려요"}};
+    var shots = document.querySelectorAll('img.shot');
     function set(l) {
       document.documentElement.lang = l;
+      for (var k = 0; k < shots.length; k++) {
+        var n = shots[k].getAttribute('data-shot');
+        shots[k].src = 'shots/' + l + '/' + n + '.webp';
+        shots[k].alt = CAPS[l][n] || '';
+      }
       document.querySelectorAll('.lang button').forEach(function (b) {
         b.setAttribute('aria-pressed', b.dataset.set === l ? 'true' : 'false');
       });

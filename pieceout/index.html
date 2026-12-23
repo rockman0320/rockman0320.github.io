@@ -6,132 +6,11 @@
 <title>Piece Out — 3D Arrow Puzzle by SparrowLabs</title>
 <meta name="description" content="Piece Out is a relaxing 3D arrow puzzle by SparrowLabs: turn the puzzle, find the order and slide every block free across 960 stages. Screenshots, how to play, support and privacy." />
 <link rel="icon" href="icon.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+<link rel="stylesheet" href="../assets/css/block.css" />
 <style>
-  /* Same tokens as the studio home page (../index.html). */
-  :root {
-    --bg: oklch(0.985 0.004 80);
-    --ink: oklch(0.22 0.012 60);
-    --ink-2: oklch(0.42 0.012 60);
-    --ink-3: oklch(0.62 0.010 60);
-    --line: oklch(0.88 0.008 70);
-    --line-2: oklch(0.93 0.006 70);
-    --accent: oklch(0.55 0.075 55);
-    --accent-soft: oklch(0.55 0.075 55 / 0.10);
-    --sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, "Helvetica Neue", "Apple SD Gothic Neo", sans-serif;
-    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    --max: 860px;
-    --pad-x: clamp(16px, 4vw, 48px);
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; }
-  body {
-    background: var(--bg);
-    color: var(--ink);
-    font-family: var(--sans);
-    -webkit-font-smoothing: antialiased;
-    line-height: 1.6;
-    font-size: 16px;
-  }
-  a { color: inherit; }
-  .shell { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad-x); }
-
-  .topbar {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    padding-top: 24px; padding-bottom: 24px;
-    border-bottom: 1px solid var(--line-2);
-  }
-  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-  .mark { width: 22px; height: 22px; background: var(--ink); position: relative; border-radius: 2px; flex: none; }
-  .mark::after { content: ""; position: absolute; right: 3px; bottom: 3px; width: 6px; height: 6px; background: var(--accent); border-radius: 1px; }
-  .brand-name { font-weight: 600; font-size: 15px; letter-spacing: -0.01em; }
-  .brand-name .en { font-family: var(--mono); font-weight: 500; color: var(--ink-3); margin-left: 8px; font-size: 12.5px; }
-  .lang { display: flex; gap: 4px; font-family: var(--mono); font-size: 12px; }
-  .lang button {
-    font: inherit; color: var(--ink-2); background: none; cursor: pointer;
-    border: 1px solid var(--line); border-radius: 99px; padding: 5px 11px;
-  }
-  .lang button[aria-pressed="true"] { color: var(--bg); background: var(--ink); border-color: var(--ink); }
-
-  .hero { display: flex; gap: 24px; align-items: center; padding-top: 48px; padding-bottom: 40px; border-bottom: 1px solid var(--line-2); }
-  .hero img { width: 96px; height: 96px; border-radius: 22px; flex: none; box-shadow: 0 1px 3px oklch(0 0 0 / 0.12); }
-  .hero .k { font-family: var(--mono); font-size: 12px; color: var(--accent); }
-  .hero h1 { margin: 4px 0 6px; font-size: clamp(30px, 5vw, 44px); line-height: 1.1; letter-spacing: -0.03em; font-weight: 600; }
-  .hero p { margin: 0; color: var(--ink-2); }
-  .stores { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-  .cta {
-    font-family: var(--mono); font-size: 12px; color: var(--ink); text-decoration: none;
-    border: 1px solid var(--ink); padding: 7px 13px; border-radius: 99px; white-space: nowrap;
-  }
-  .cta:hover { background: var(--ink); color: var(--bg); }
-  .cta.off { color: var(--ink-3); border-color: var(--line); pointer-events: none; }
-  @media (max-width: 520px) {
-    .hero { flex-direction: column; align-items: flex-start; gap: 16px; padding-top: 36px; }
-    .hero img { width: 80px; height: 80px; border-radius: 18px; }
-  }
-
-  section.block { padding-top: 40px; padding-bottom: 40px; border-bottom: 1px solid var(--line-2); }
-  .label { font-family: var(--mono); font-size: 12px; color: var(--ink-3); display: flex; gap: 10px; align-items: baseline; margin-bottom: 16px; }
-  .label .num { color: var(--accent); }
-  h2 { margin: 0 0 12px; font-size: clamp(22px, 3vw, 28px); letter-spacing: -0.02em; font-weight: 600; line-height: 1.2; }
-  .muted { color: var(--ink-2); }
-  .mail {
-    display: inline-block; margin-top: 8px; font-size: clamp(16px, 2.4vw, 19px); font-weight: 500;
-    color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--accent); overflow-wrap: anywhere;
-  }
-  ul.tips { margin: 14px 0 0; padding-left: 20px; color: var(--ink-2); }
-  ul.tips li + li { margin-top: 4px; }
-
-  details { border-top: 1px solid var(--line); }
-  details:last-of-type { border-bottom: 1px solid var(--line); }
-  summary {
-    cursor: pointer; list-style: none; padding: 16px 28px 16px 0; position: relative;
-    font-weight: 600; font-size: 16.5px; letter-spacing: -0.01em;
-  }
-  summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; position: absolute; right: 4px; top: 14px; font-family: var(--mono); color: var(--accent); font-size: 18px; }
-  details[open] summary::after { content: "−"; }
-  details .a { padding: 0 0 18px; color: var(--ink-2); }
-  details .a p { margin: 0; }
-  details .a p + p { margin-top: 0.7em; }
-
-  footer {
-    padding-top: 28px; padding-bottom: 48px; font-family: var(--mono); font-size: 12px; color: var(--ink-3);
-    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
-  }
-  footer a { text-decoration: none; }
-  footer a:hover { color: var(--ink); }
-
   [data-lang] { display: none; }
   html[lang="en"] [data-lang="en"], html[lang="ko"] [data-lang="ko"] { display: revert; }
-
-  /* Game sections */
-  .lead p { margin: 0; color: var(--ink-2); max-width: 680px; }
-  .lead p + p { margin-top: 0.8em; }
-  .gallery {
-    display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
-    margin: 28px calc(-1 * var(--pad-x)) 0; padding: 4px var(--pad-x) 14px;
-    scrollbar-width: thin; outline: none;
-  }
-  .gallery img {
-    flex: none; width: clamp(180px, 26vw, 230px); height: auto; scroll-snap-align: start;
-    border-radius: 16px; box-shadow: 0 1px 3px oklch(0 0 0 / 0.12), 0 6px 18px oklch(0 0 0 / 0.06);
-    background: var(--line-2);
-  }
-  .hint { margin: 4px 0 0; font-family: var(--mono); font-size: 12px; color: var(--ink-3); }
-  .items { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 20px; }
-  .items .item { background: var(--bg); padding: 20px 22px; }
-  .items h3 { margin: 0 0 6px; font-size: 16.5px; letter-spacing: -0.01em; }
-  .items p { margin: 0; color: var(--ink-2); font-size: 15px; }
-  .items .item:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  @media (max-width: 640px) { .items { grid-template-columns: 1fr; } }
-  .jump { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 18px; font-family: var(--mono); font-size: 12px; }
-  .jump a { color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--line); }
-  .jump a:hover { color: var(--ink); border-color: var(--accent); }
-  section.block { scroll-margin-top: 8px; }
 </style>
 </head>
 <body>
@@ -155,8 +34,8 @@
       <p data-lang="en">A relaxing 3D puzzle: slide blocks out the way their arrows point, one by one.</p>
       <p data-lang="ko">3D 블록을 화살표 방향으로 하나씩 빼내는 힐링 퍼즐이에요.</p>
       <div class="stores">
-        <a class="cta" href="https://play.google.com/store/apps/details?id=com.sparrowlabs.arrowsrev">Google Play —&gt;</a>
-        <a class="cta" href="https://apps.apple.com/app/id6840254684">App Store —&gt;</a>
+        <a class="cta" href="https://play.google.com/store/apps/details?id=com.sparrowlabs.arrowsrev">Google Play ▶</a>
+        <a class="cta" href="https://apps.apple.com/app/id6840254684">App Store ▶</a>
       </div>
       <nav class="jump"><a href="#game"><span data-lang="en">the game</span><span data-lang="ko">게임 소개</span></a><a href="#howto"><span data-lang="en">how to play</span><span data-lang="ko">하는 법</span></a><a href="#contact"><span data-lang="en">contact</span><span data-lang="ko">문의</span></a><a href="#faq"><span data-lang="en">faq</span><span data-lang="ko">자주 묻는 질문</span></a><a href="#privacy"><span data-lang="en">privacy</span><span data-lang="ko">개인정보</span></a></nav>
     </div>
@@ -164,7 +43,7 @@
 
   <section class="block" id="game">
     <div class="shell">
-      <div class="label"><span class="num">§ 01</span><span data-lang="en">the game</span><span data-lang="ko">게임 소개</span></div>
+      <div class="label"><span class="cube" aria-hidden="true"></span><span data-lang="en">the game</span><span data-lang="ko">게임 소개</span></div>
       <h2 data-lang="en">Turn it, find the order, slide every block free.</h2>
       <h2 data-lang="ko">돌려 보고, 순서를 찾고, 블록을 쏙 빼내요.</h2>
       <div data-lang="en" class="lead"><p>Piece Out is a relaxing 3D puzzle game. Each stage is an animal or object built from blocks, and every block carries an arrow. Tap a block and it slides out the way its arrow points—unless something is in the way. Turn the puzzle around, find the right order and take the whole thing apart.</p><p>Anyone can start in seconds, but later stages hide blocks deep inside and ask for real thinking. It is set in the Block Kingdom, the same world as Tangle Defense, with the same four heroes.</p></div>
@@ -184,7 +63,7 @@
 
   <section class="block" id="howto">
     <div class="shell">
-      <div class="label"><span class="num">§ 02</span><span data-lang="en">how to play</span><span data-lang="ko">하는 법</span></div>
+      <div class="label"><span class="cube" aria-hidden="true"></span><span data-lang="en">how to play</span><span data-lang="ko">하는 법</span></div>
       <h2 data-lang="en">Four rules, endless puzzles</h2>
       <h2 data-lang="ko">규칙은 넷, 퍼즐은 끝없이</h2>
       <div data-lang="en"><div class="items"><div class="item"><h3>1 · Tap a block</h3><p>It slides out the way its arrow points.</p></div><div class="item"><h3>2 · Mind the way out</h3><p>If another block is in the way, it bumps and you lose a heart.</p></div><div class="item"><h3>3 · Turn and zoom</h3><p>Rotate and zoom to find the blocks hidden inside.</p></div><div class="item"><h3>4 · Clear them all</h3><p>Take out every block to win. The faster you finish, the more stars you earn.</p></div></div></div>
@@ -194,7 +73,7 @@
 
   <section class="block" id="features">
     <div class="shell">
-      <div class="label"><span class="num">§ 03</span><span data-lang="en">what’s inside</span><span data-lang="ko">즐길 거리</span></div>
+      <div class="label"><span class="cube" aria-hidden="true"></span><span data-lang="en">what’s inside</span><span data-lang="ko">즐길 거리</span></div>
       <h2 data-lang="en">Plenty to take apart</h2>
       <h2 data-lang="ko">해체할 것이 가득</h2>
       <div data-lang="en"><div class="items"><div class="item"><h3>960 stages, 12 worlds</h3><p>Home goods, zoo, sea, desserts, farm, forest, city, jungle, dinosaurs, polar lands, space and castle. Take apart tigers, whales, cakes, a T. rex and rockets across four tiers, from Easy to Hell.</p></div><div class="item"><h3>Worlds that come back to life</h3><p>Every puzzle you solve becomes a figure in its world’s diorama. Animals breathe and hop, make their own sound when tapped, and turn silver, gold and crystal as you climb the tiers.</p></div><div class="item"><h3>Heroes and style</h3><p>Play as Arro, Rin, Pip or Kit, dress them in over 30 costumes—hats, headphones, capes, wings—and leave sparkle, petal or rainbow trails behind escaping blocks.</p></div><div class="item"><h3>Music to solve to</h3><p>Pick upbeat tracks and listen while you puzzle.</p></div><div class="item"><h3>Something new every day</h3><p>A daily puzzle that everyone in the world plays, streak rewards, daily missions and a free chest.</p></div><div class="item"><h3>Challenges and helpers</h3><p>Boss stages, Perfect stages where one mistake ends the run, Star Powers earned with stars, and hints, shields and hammers for when you get stuck.</p></div></div></div>
@@ -204,7 +83,7 @@
 
   <section class="block" id="contact">
     <div class="shell">
-      <div class="label"><span class="num">§ 04</span><span data-lang="en">contact</span><span data-lang="ko">문의</span></div>
+      <div class="label"><span class="cube" aria-hidden="true"></span><span data-lang="en">contact</span><span data-lang="ko">문의</span></div>
       <h2 data-lang="en">Questions, bugs or ideas? Email us.</h2>
       <h2 data-lang="ko">질문, 버그, 의견은 이메일로 보내 주세요.</h2>
       <p class="muted" data-lang="en">SparrowLabs is a one-person studio. Every email is read and answered personally, usually within a few days.</p>
@@ -227,7 +106,7 @@
 
   <section class="block" id="faq">
     <div class="shell">
-      <div class="label"><span class="num">§ 05</span><span data-lang="en">faq</span><span data-lang="ko">자주 묻는 질문</span></div>
+      <div class="label"><span class="cube" aria-hidden="true"></span><span data-lang="en">faq</span><span data-lang="ko">자주 묻는 질문</span></div>
 
       <details id="restore">
         <summary><span data-lang="en">I bought Remove Ads. How do I get it back on a new device?</span><span data-lang="ko">광고 제거를 샀어요. 새 기기에서는 어떻게 되살리나요?</span></summary>
@@ -277,7 +156,7 @@
 
   <section class="block" id="privacy">
     <div class="shell">
-      <div class="label"><span class="num">§ 06</span><span data-lang="en">privacy</span><span data-lang="ko">개인정보</span></div>
+      <div class="label"><span class="cube" aria-hidden="true"></span><span data-lang="en">privacy</span><span data-lang="ko">개인정보</span></div>
       <p class="muted" style="margin:0 0 14px" data-lang="en">What the game collects, why, and the choices you have.</p>
       <p class="muted" style="margin:0 0 14px" data-lang="ko">게임이 무엇을 왜 수집하는지, 어떤 선택을 할 수 있는지 적어 두었어요.</p>
       <a class="cta" href="https://rockman0320.github.io/pieceout-policy/"><span data-lang="en">Privacy policy —&gt;</span><span data-lang="ko">개인정보처리방침 —&gt;</span></a>

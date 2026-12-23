@@ -1,279 +1,209 @@
-// app.jsx — SparrowLabs site, rendered through React so tweaks can swap
-// language / accent / density without rewriting the markup.
+// app.jsx — SparrowLabs home page. The four Block Kingdom heroes each
+// introduce one layer of the page; all text lives in copy.jsx.
 
-const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
-  "language": "ko",
-  "accent": "oklch(0.55 0.075 55)",
-  "density": "regular"
-}/*EDITMODE-END*/;
+const heroImg = (name) => `tangledefense/heroes/${name}.webp`;
 
-const ACCENT_OPTIONS = [
-  'oklch(0.55 0.075 55)',  // sparrow brown
-  'oklch(0.50 0.04 250)',  // slate
-  'oklch(0.50 0.075 145)', // moss
-  'oklch(0.55 0.12 25)',   // brick
-];
-
-const DENSITY_SCALE = {
-  compact: 0.78,
-  regular: 1.0,
-  comfy:   1.22,
-};
-
-function SectionLabel({ num, label }) {
+function TopBar({ t, lang, setLang }) {
   return (
-    <div className="sec-label">
-      <span className="num">§ {num}</span>
-      <span className="bar" />
-      {label}
-    </div>
+    <header className="shell topbar">
+      <a className="brand" href="#top" aria-label={t.brand.ko}>
+        <span className="mark" aria-hidden="true" />
+        <span className="brand-name">{t.brand.ko}<span className="en">{t.brand.en}</span></span>
+      </a>
+      <nav className="topnav" aria-label="sections">
+        {t.guides.map((g) => <a key={g.id} href={`#${g.id}`}>{g.label}</a>)}
+      </nav>
+      <div className="lang" role="group" aria-label="Language">
+        <button type="button" aria-pressed={lang === 'ko'} onClick={() => setLang('ko')}>한국어</button>
+        <button type="button" aria-pressed={lang === 'en'} onClick={() => setLang('en')}>EN</button>
+      </div>
+    </header>
   );
 }
 
-function Hero({ t }) {
+function SparrowTower({ label }) {
+  const button = React.useRef(null);
+  const canvas = React.useRef(null);
+  React.useEffect(() => window.mountSparrowTower(button.current, canvas.current), []);
   return (
-    <section className="shell hero" data-screen-label="01 Hero">
-      <div className="tagline">{t.hero.tagline}</div>
-      <h1>
-        {t.hero.titleA}<br />
-        {t.hero.titleB} <span className="accent">{t.hero.titleAccent}</span> {t.hero.titleC}
-      </h1>
-      <p className="lede">{t.hero.lede}</p>
-      <div className="meta">
-        {t.hero.meta.map((m, i) => (
-          <div key={i}>
-            {m.k}
-            <b>{m.v}</b>
+    <button ref={button} type="button" className="tower">
+      <canvas ref={canvas} aria-hidden="true" />
+      <span>{label}</span>
+    </button>
+  );
+}
+
+function Intro({ t }) {
+  return (
+    <React.Fragment>
+      <div className="shell intro">
+        <div>
+          <div className="tagline">{t.hero.tagline}</div>
+          <h1>
+            {t.hero.titleA}<br />
+            {t.hero.titleB} <span className="accent">{t.hero.titleAccent}</span> {t.hero.titleC}
+          </h1>
+          <p className="lede">{t.hero.lede}</p>
+        </div>
+        <SparrowTower label={t.hero.tower} />
+      </div>
+      <div className="shell">
+        <h2 className="party-title">{t.hero.pick}</h2>
+        <ul className="party">
+          {t.guides.map((g) => (
+            <li key={g.id}>
+              <a href={`#${g.id}`}>
+                <span className="tag"><b>{g.name}</b>{g.label}</span>
+                <img src={heroImg(g.img)} width="240" height="240" alt="" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="turf" aria-hidden="true" />
+    </React.Fragment>
+  );
+}
+
+// One layer of the ground, opened by its hero in a dialogue box.
+function Layer({ t, id, ground, children }) {
+  const g = t.guides.find((x) => x.id === id);
+  return (
+    <section id={id} className={`layer ${ground}`}>
+      <div className="shell">
+        <div className="guide">
+          <img src={heroImg(g.img)} width="240" height="240" alt="" />
+          <div className="talk panel">
+            <div className="name"><b>{g.name}</b>{g.role}</div>
+            <h2>{g.title}</h2>
+            <p>{g.line}</p>
+            <span className="next" aria-hidden="true" />
           </div>
-        ))}
+        </div>
+        {children}
       </div>
     </section>
+  );
+}
+
+const Badge = ({ p }) => <span className={p.live ? 'badge live' : 'badge'}>{p.status}</span>;
+
+function Games({ t }) {
+  return (
+    <Layer t={t} id="games" ground="grass">
+      <div className="games">
+        {t.products.items.filter((p) => p.category === 'game').map((p) => (
+          <article key={p.title} className="game panel">
+            <div className="body">
+              <div className="top">
+                <img src={p.icon} width="256" height="256" alt="" />
+                <div>
+                  <h3>{p.title}</h3>
+                  <div className="role">{p.role}</div>
+                </div>
+              </div>
+              <Badge p={p} />
+              <p className="copy">{p.copy}</p>
+              <a className="cta" href={p.href}>{p.link}</a>
+            </div>
+            <div className="shots" aria-hidden="true">
+              {p.shots.map((s) => <img key={s} src={s} width="480" height="1043" loading="lazy" alt="" />)}
+            </div>
+          </article>
+        ))}
+      </div>
+    </Layer>
+  );
+}
+
+function Apps({ t }) {
+  return (
+    <Layer t={t} id="apps" ground="soil">
+      <div className="apps">
+        {t.products.items.filter((p) => p.category === 'app').map((p) => (
+          <article key={p.title} className="app panel">
+            <img src={p.icon} width="512" height="512" loading="lazy" alt="" />
+            <h3>{p.title}</h3>
+            <div className="role">{p.role}</div>
+            <p className="copy">{p.copy}</p>
+            <Badge p={p} />
+            <a className="cta" href={p.href}>{p.link}</a>
+          </article>
+        ))}
+        <div className="slot"><b aria-hidden="true">?</b>{t.products.nextSlot}</div>
+      </div>
+    </Layer>
   );
 }
 
 function About({ t }) {
   return (
-    <section id="about" data-screen-label="02 About">
-      <div className="shell sec grid">
-        <SectionLabel num="01" label={t.about.section} />
-        <div>
-          <div className="body-text">
-            {t.about.paragraphs.map((p, i) => (
-              <p key={i} className={i === 1 ? 'muted' : ''}>{p}</p>
-            ))}
-          </div>
-        </div>
+    <Layer t={t} id="about" ground="stone">
+      <div className="about">
+        <div>{t.about.paragraphs.map((p, i) => <p key={i}>{p}</p>)}</div>
+        <dl className="stats panel">
+          {t.hero.meta.map((m) => <div key={m.k}><dt>{m.k}</dt><dd>{m.v}</dd></div>)}
+        </dl>
       </div>
-    </section>
-  );
-}
-
-function Products({ t }) {
-  return (
-    <section id="products" data-screen-label="03 Products">
-      <div className="shell sec grid">
-        <SectionLabel num="02" label={t.products.section} />
-        <div>
-          <div className="body-text" style={{ marginBottom: 28 }}>
-            <p className="muted">{t.products.intro}</p>
-          </div>
-          {t.products.groups.map((g) => {
-            const items = t.products.items.filter((p) => p.category === g.key);
-            return (
-              <div key={g.key} id={g.label} className="product-group">
-                <div className="group-head">
-                  <h3 className="group-title">
-                    {g.title}<span className="count">{String(items.length).padStart(2, '0')}</span>
-                  </h3>
-                  <p className="group-desc">{g.desc}</p>
-                </div>
-                {items.map((p, i) => (
-            <article key={i} className="product">
-              <div className="idx"><span className="dot" />{String(i + 1).padStart(2, '0')} / {g.key}</div>
-              <div>
-                <h4 className="title">{p.title}</h4>
-                <div className="role">{p.role}</div>
-                <div className="status">{p.status}</div>
-                {p.href && (
-                  <div style={{ marginTop: 14 }}>
-                    <a className="cta" href={p.href}>{p.link}</a>
-                  </div>
-                )}
-              </div>
-              <p className="copy">{p.copy}</p>
-            </article>
-                ))}
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Trust({ t }) {
-  return (
-    <section id="trust" data-screen-label="04 Notes">
-      <div className="shell sec grid">
-        <SectionLabel num="03" label={t.trust.section} />
-        <div>
-          <div className="body-text" style={{ marginBottom: 24 }}>
-            <p className="muted">{t.trust.intro}</p>
-          </div>
-          <div className="trust-grid">
-            {t.trust.cells.map((c, i) => (
-              <div key={i} className="cell">
-                <div className="k">{c.k}</div>
-                <div className="v tbd">{c.v}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
+    </Layer>
   );
 }
 
 function Contact({ t }) {
   return (
-    <section id="contact" data-screen-label="05 Contact">
-      <div className="shell sec grid">
-        <SectionLabel num="04" label={t.contact.section} />
-        <div className="contact-block">
-          <h2>{t.contact.titleA}<br />{t.contact.titleB}</h2>
-          <p>{t.contact.paragraph}</p>
-          <div className="contact-rows">
-            {t.contact.rows.map((r, i) => (
-              <div key={i} className="contact-row">
-                <div className="k">{r.k}</div>
-                <div className="v">
-                  <span className={r.disabled ? 'placeholder' : ''}>{r.v}</span>
-                </div>
-                <a className="cta" aria-disabled={r.disabled ? 'true' : 'false'} href="#contact">
-                  {r.cta}
-                </a>
-              </div>
-            ))}
+    <Layer t={t} id="contact" ground="deep">
+      <div className="contact-rows panel">
+        {t.contact.rows.map((r) => (
+          <div key={r.k} className="contact-row">
+            <div className="k">{r.k}</div>
+            <div className="v">{r.v}</div>
+            {r.disabled
+              ? <span className="cta off">{r.cta}</span>
+              : <a className="cta" href={r.href}>{r.cta}</a>}
           </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function TopBar({ t, onJump }) {
-  const navKeys = ['about', 'products', 'notes', 'contact'];
-  const navHref = { about: '#about', products: '#products', notes: '#trust', contact: '#contact' };
-  return (
-    <header className="shell topbar">
-      <a className="brand" href="#top" aria-label={t.brand.ko}>
-        <span className="mark" aria-hidden="true" />
-        <span className="brand-name">
-          {t.brand.ko}<span className="en">{t.brand.en}</span>
-        </span>
-      </a>
-      <nav className="topnav" aria-label="sections">
-        {navKeys.map((k) => (
-          <a key={k} href={navHref[k]}>{t.nav[k]}</a>
         ))}
-      </nav>
-    </header>
+      </div>
+      <p className="chests-note">{t.trust.intro}</p>
+      <div className="chests">
+        {t.trust.cells.map((c) => <div key={c.k} className="slot">{c.v}</div>)}
+      </div>
+    </Layer>
   );
 }
 
 function Footer({ t }) {
   return (
     <footer className="shell">
-      <div className="left">
-        <span className="dot" aria-hidden="true" />
-        <span>{t.footer.left[0]}</span>
-        <span>—</span>
-        <span>{t.footer.left[1]}</span>
-      </div>
+      <div>{t.footer.left.join(' · ')}</div>
       <div>{t.footer.right}</div>
     </footer>
   );
 }
 
-// Allow ?lang=ko|en and ?density=… to override defaults when this page is
-// embedded in an iframe (mobile-preview.html does this to show KO + EN
-// snapshots side-by-side without each iframe sharing tweak state).
-function readQueryOverrides() {
-  try {
-    const qs = new URLSearchParams(window.location.search);
-    const out = {};
-    if (qs.has('lang')) out.language = qs.get('lang');
-    if (qs.has('density')) out.density = qs.get('density');
-    if (qs.has('accent')) out.accent = qs.get('accent');
-    return out;
-  } catch (e) {
-    return {};
-  }
-}
-
 function App() {
-  const defaults = { ...TWEAK_DEFAULTS, ...readQueryOverrides() };
-  const [tw, setTw] = useTweaks(defaults);
-  const t = COPY[tw.language] || COPY.ko;
-
-  // Reflect language on <html> so screen readers + font hinting respond,
-  // and let CSS branch on it for any per-language tweaks.
-  React.useEffect(() => {
-    document.documentElement.lang = t.lang;
-  }, [t.lang]);
-
-  const densityScale = DENSITY_SCALE[tw.density] ?? 1;
-
-  const rootStyle = {
-    '--accent': tw.accent,
-    '--accent-soft': tw.accent.replace(/oklch\(([^)]+)\)/, 'oklch($1 / 0.10)'),
-    '--density-scale': densityScale,
-  };
+  // ?lang=ko|en picks the language; Korean is the default.
+  const [lang, setLang] = React.useState(() => {
+    const q = new URLSearchParams(window.location.search).get('lang');
+    return COPY[q] ? q : 'ko';
+  });
+  const t = COPY[lang];
+  React.useEffect(() => { document.documentElement.lang = lang; }, [lang]);
 
   return (
-    <div style={rootStyle}>
-      <TopBar t={t} />
-      <main id="top">
-        <Hero t={t} />
+    <React.Fragment>
+      <div className="world" id="top">
+        <TopBar t={t} lang={lang} setLang={setLang} />
+        <Intro t={t} />
+      </div>
+      <main>
+        <Games t={t} />
+        <Apps t={t} />
         <About t={t} />
-        <Products t={t} />
-        <Trust t={t} />
         <Contact t={t} />
       </main>
       <Footer t={t} />
-
-      <TweaksPanel title="Tweaks">
-        <TweakSection label="Language" />
-        <TweakRadio
-          label="Language"
-          value={tw.language}
-          options={[
-            { value: 'ko', label: '한국어' },
-            { value: 'en', label: 'English' },
-          ]}
-          onChange={(v) => setTw('language', v)}
-        />
-
-        <TweakSection label="Accent" />
-        <TweakColor
-          label="Color"
-          value={tw.accent}
-          options={ACCENT_OPTIONS}
-          onChange={(v) => setTw('accent', v)}
-        />
-
-        <TweakSection label="Density" />
-        <TweakRadio
-          label="Spacing"
-          value={tw.density}
-          options={['compact', 'regular', 'comfy']}
-          onChange={(v) => setTw('density', v)}
-        />
-      </TweaksPanel>
-    </div>
+    </React.Fragment>
   );
 }
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
-root.render(<App />);
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);

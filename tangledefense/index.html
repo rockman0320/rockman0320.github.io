@@ -6,149 +6,14 @@
 <title>Tangle Defense — Idle Castle Defense by SparrowLabs</title>
 <meta name="description" content="Tangle Defense is a cozy voxel idle castle defense by SparrowLabs: your hero fights on their own while you choose boss cards, skills and gear. Screenshots, heroes, support and privacy." />
 <link rel="icon" href="icon.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;600&family=Noto+Sans+SC:wght@400;600&family=Noto+Sans+TC:wght@400;600&display=swap" rel="stylesheet" />
 <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+<link rel="stylesheet" href="../assets/css/block.css" />
 <style>
-  /* Same tokens as the studio home page (../index.html). */
-  :root {
-    --bg: oklch(0.985 0.004 80);
-    --ink: oklch(0.22 0.012 60);
-    --ink-2: oklch(0.42 0.012 60);
-    --ink-3: oklch(0.62 0.010 60);
-    --line: oklch(0.88 0.008 70);
-    --line-2: oklch(0.93 0.006 70);
-    --accent: oklch(0.55 0.075 55);
-    --accent-soft: oklch(0.55 0.075 55 / 0.10);
-    --sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, "Helvetica Neue", "Apple SD Gothic Neo", sans-serif;
-    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    --max: 860px;
-    --pad-x: clamp(16px, 4vw, 48px);
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; }
-  body {
-    background: var(--bg);
-    color: var(--ink);
-    font-family: var(--sans);
-    -webkit-font-smoothing: antialiased;
-    line-height: 1.6;
-    font-size: 16px;
-  }
-  a { color: inherit; }
-  .shell { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad-x); }
-
-  .topbar {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    padding-top: 24px; padding-bottom: 24px;
-    border-bottom: 1px solid var(--line-2);
-  }
-  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-  .mark { width: 22px; height: 22px; background: var(--ink); position: relative; border-radius: 2px; flex: none; }
-  .mark::after { content: ""; position: absolute; right: 3px; bottom: 3px; width: 6px; height: 6px; background: var(--accent); border-radius: 1px; }
-  .brand-name { font-weight: 600; font-size: 15px; letter-spacing: -0.01em; }
-  .brand-name .en { font-family: var(--mono); font-weight: 500; color: var(--ink-3); margin-left: 8px; font-size: 12.5px; }
-  .lang { display: flex; gap: 4px; font-family: var(--mono); font-size: 12px; }
-  .lang button {
-    font: inherit; color: var(--ink-2); background: none; cursor: pointer;
-    border: 1px solid var(--line); border-radius: 99px; padding: 5px 11px;
-  }
-  .lang button[aria-pressed="true"] { color: var(--bg); background: var(--ink); border-color: var(--ink); }
-
-  .hero { display: flex; gap: 24px; align-items: center; padding-top: 48px; padding-bottom: 40px; border-bottom: 1px solid var(--line-2); }
-  .hero img { width: 96px; height: 96px; border-radius: 22px; flex: none; box-shadow: 0 1px 3px oklch(0 0 0 / 0.12); }
-  .hero .k { font-family: var(--mono); font-size: 12px; color: var(--accent); }
-  .hero h1 { margin: 4px 0 6px; font-size: clamp(30px, 5vw, 44px); line-height: 1.1; letter-spacing: -0.03em; font-weight: 600; }
-  .hero p { margin: 0; color: var(--ink-2); }
-  .stores { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-  .cta {
-    font-family: var(--mono); font-size: 12px; color: var(--ink); text-decoration: none;
-    border: 1px solid var(--ink); padding: 7px 13px; border-radius: 99px; white-space: nowrap;
-  }
-  .cta:hover { background: var(--ink); color: var(--bg); }
-  .cta.off { color: var(--ink-3); border-color: var(--line); pointer-events: none; }
-  @media (max-width: 520px) {
-    .hero { flex-direction: column; align-items: flex-start; gap: 16px; padding-top: 36px; }
-    .hero img { width: 80px; height: 80px; border-radius: 18px; }
-  }
-
-  section.block { padding-top: 40px; padding-bottom: 40px; border-bottom: 1px solid var(--line-2); }
-  .label { font-family: var(--mono); font-size: 12px; color: var(--ink-3); display: flex; gap: 10px; align-items: baseline; margin-bottom: 16px; }
-  .label .num { color: var(--accent); }
-  h2 { margin: 0 0 12px; font-size: clamp(22px, 3vw, 28px); letter-spacing: -0.02em; font-weight: 600; line-height: 1.2; }
-  .muted { color: var(--ink-2); }
-  .mail {
-    display: inline-block; margin-top: 8px; font-size: clamp(16px, 2.4vw, 19px); font-weight: 500;
-    color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--accent); overflow-wrap: anywhere;
-  }
-  ul.tips { margin: 14px 0 0; padding-left: 20px; color: var(--ink-2); }
-  ul.tips li + li { margin-top: 4px; }
-
-  details { border-top: 1px solid var(--line); }
-  details:last-of-type { border-bottom: 1px solid var(--line); }
-  summary {
-    cursor: pointer; list-style: none; padding: 16px 28px 16px 0; position: relative;
-    font-weight: 600; font-size: 16.5px; letter-spacing: -0.01em;
-  }
-  summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; position: absolute; right: 4px; top: 14px; font-family: var(--mono); color: var(--accent); font-size: 18px; }
-  details[open] summary::after { content: "−"; }
-  details .a { padding: 0 0 18px; color: var(--ink-2); }
-  details .a p { margin: 0; }
-  details .a p + p { margin-top: 0.7em; }
-
-  footer {
-    padding-top: 28px; padding-bottom: 48px; font-family: var(--mono); font-size: 12px; color: var(--ink-3);
-    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
-  }
-  footer a { text-decoration: none; }
-  footer a:hover { color: var(--ink); }
-
   [data-lang] { display: none; }
   html[lang="en"] [data-lang="en"], html[lang="ko"] [data-lang="ko"], html[lang="ja"] [data-lang="ja"], html[lang="zh-Hans"] [data-lang="zh-Hans"], html[lang="zh-Hant"] [data-lang="zh-Hant"], html[lang="es"] [data-lang="es"], html[lang="pt"] [data-lang="pt"], html[lang="de"] [data-lang="de"], html[lang="fr"] [data-lang="fr"] { display: revert; }
   html[lang="ja"] body { font-family: var(--sans), "Noto Sans JP", sans-serif; }
   html[lang="zh-Hans"] body { font-family: -apple-system, "PingFang SC", "Noto Sans SC", sans-serif; }
   html[lang="zh-Hant"] body { font-family: -apple-system, "PingFang TC", "Noto Sans TC", sans-serif; }
-  .lang select {
-    font: inherit; color: var(--ink); background: var(--bg); cursor: pointer;
-    border: 1px solid var(--line); border-radius: 99px; padding: 5px 10px;
-  }
-
-  /* Game sections */
-  .lead p { margin: 0; color: var(--ink-2); max-width: 680px; }
-  .lead p + p { margin-top: 0.8em; }
-  .gallery {
-    display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
-    margin: 28px calc(-1 * var(--pad-x)) 0; padding: 4px var(--pad-x) 14px;
-    scrollbar-width: thin; outline: none;
-  }
-  .gallery img {
-    flex: none; width: clamp(180px, 26vw, 230px); height: auto; scroll-snap-align: start;
-    border-radius: 16px; box-shadow: 0 1px 3px oklch(0 0 0 / 0.12), 0 6px 18px oklch(0 0 0 / 0.06);
-    background: var(--line-2);
-  }
-  .hint { margin: 4px 0 0; font-family: var(--mono); font-size: 12px; color: var(--ink-3); }
-  .items { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 20px; }
-  .items .item { background: var(--bg); padding: 20px 22px; }
-  .items h3 { margin: 0 0 6px; font-size: 16.5px; letter-spacing: -0.01em; }
-  .items p { margin: 0; color: var(--ink-2); font-size: 15px; }
-  .items .item:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  @media (max-width: 640px) { .items { grid-template-columns: 1fr; } }
-  .heroes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 28px; margin-top: 20px; }
-  .hero-card { display: flex; gap: 14px; align-items: flex-start; }
-  .hero-card img { width: 84px; height: 84px; flex: none; background: var(--line-2); border-radius: 18px; }
-  .hero-card h3 { margin: 4px 0 0; font-size: 18px; letter-spacing: -0.01em; }
-  .hero-card .role { font-family: var(--mono); font-size: 12px; color: var(--accent); }
-  .hero-card p { margin: 6px 0 0; color: var(--ink-2); font-size: 15px; }
-  @media (max-width: 640px) { .heroes { grid-template-columns: 1fr; } }
-  .ipad { margin: 28px 0 0; }
-  .ipad img { width: 100%; height: auto; border-radius: 16px; box-shadow: 0 1px 3px oklch(0 0 0 / 0.12), 0 6px 18px oklch(0 0 0 / 0.06); }
-  .ipad figcaption { margin-top: 8px; font-family: var(--mono); font-size: 12px; color: var(--ink-3); }
-  .jump { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 18px; font-family: var(--mono); font-size: 12px; }
-  .jump a { color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--line); }
-  .jump a:hover { color: var(--ink); border-color: var(--accent); }
-  section.block { scroll-margin-top: 8px; }
 </style>
 </head>
 <body>
@@ -178,7 +43,7 @@
       <p data-lang="de">Eine entspannte Idle-Burgverteidigung: Dein Held schießt von selbst, du entscheidest, wie du stärker wirst.</p>
       <p data-lang="fr">Une défense de château idle et relaxante : ton héros tire tout seul, toi, tu choisis comment devenir plus fort.</p>
       <div class="stores">
-        <!-- Google Play: replace with <a class="cta" href="https://play.google.com/store/apps/details?id=com.sparrowlabs.tangledefense">Google Play —&gt;</a> once the listing is public. -->
+        <!-- Google Play: replace with <a class="cta" href="https://play.google.com/store/apps/details?id=com.sparrowlabs.tangledefense">Google Play ▶</a> once the listing is public. -->
         <span class="cta off"><span data-lang="en">Google Play — coming soon</span><span data-lang="ko">Google Play — 출시 예정</span><span data-lang="ja">Google Play — 近日公開</span><span data-lang="zh-Hans">Google Play — 即将推出</span><span data-lang="zh-Hant">Google Play — 即將推出</span><span data-lang="es">Google Play — próximamente</span><span data-lang="pt">Google Play — em breve</span><span data-lang="de">Google Play — demnächst</span><span data-lang="fr">Google Play — bientôt</span></span>
         <!-- App Store: replace with https://apps.apple.com/app/id<AppStoreId> once the app is live. -->
         <span class="cta off"><span data-lang="en">App Store — coming soon</span><span data-lang="ko">App Store — 출시 예정</span><span data-lang="ja">App Store — 近日公開</span><span data-lang="zh-Hans">App Store — 即将推出</span><span data-lang="zh-Hant">App Store — 即將推出</span><span data-lang="es">App Store — próximamente</span><span data-lang="pt">App Store — em breve</span><span data-lang="de">App Store — demnächst</span><span data-lang="fr">App Store — bientôt</span></span>
@@ -190,7 +55,7 @@
 
   <section class="block" id="game">
     <div class="shell">
-      <div class="label"><span class="num">§ 01</span><span data-lang="en">the game</span><span data-lang="ko">게임 소개</span><span data-lang="ja">ゲーム紹介</span><span data-lang="zh-Hans">游戏介绍</span><span data-lang="zh-Hant">遊戲介紹</span><span data-lang="es">el juego</span><span data-lang="pt">o jogo</span><span data-lang="de">das Spiel</span><span data-lang="fr">le jeu</span></div>
+      <div class="label"><span class="cube" aria-hidden="true"></span><span data-lang="en">the game</span><span data-lang="ko">게임 소개</span><span data-lang="ja">ゲーム紹介</span><span data-lang="zh-Hans">游戏介绍</span><span data-lang="zh-Hant">遊戲介紹</span><span data-lang="es">el juego</span><span data-lang="pt">o jogo</span><span data-lang="de">das Spiel</span><span data-lang="fr">le jeu</span></div>
       <h2 data-lang="en">Your hero fights. You choose how to grow.</h2>
       <h2 data-lang="ko">영웅은 알아서 싸우고, 나는 어떻게 강해질지 골라요.</h2>
       <h2 data-lang="ja">ヒーローは自動で戦い、あなたは強くなり方を選ぶ。</h2>
@@ -234,7 +99,7 @@
 
   <section class="block" id="gameplay">
     <div class="shell">
-      <div class="label"><span class="num">§ 02</span><span data-lang="en">how it plays</span><span data-lang="ko">플레이 방식</span><span data-lang="ja">遊び方</span><span data-lang="zh-Hans">玩法</span><span data-lang="zh-Hant">玩法</span><span data-lang="es">cómo se juega</span><span data-lang="pt">como se joga</span><span data-lang="de">so wird gespielt</span><span data-lang="fr">comment on joue</span></div>
+      <div class="label"><span class="cube" aria-hidden="true"></span><span data-lang="en">how it plays</span><span data-lang="ko">플레이 방식</span><span data-lang="ja">遊び方</span><span data-lang="zh-Hans">玩法</span><span data-lang="zh-Hant">玩法</span><span data-lang="es">cómo se juega</span><span data-lang="pt">como se joga</span><span data-lang="de">so wird gespielt</span><span data-lang="fr">comment on joue</span></div>
       <h2 data-lang="en">Short runs, long growth</h2>
       <h2 data-lang="ko">한 판은 짧게, 성장은 길게</h2>
       <h2 data-lang="ja">1回は短く、成長は長く</h2>
@@ -258,7 +123,7 @@
 
   <section class="block" id="heroes">
     <div class="shell">
-      <div class="label"><span class="num">§ 03</span><span data-lang="en">heroes</span><span data-lang="ko">영웅</span><span data-lang="ja">ヒーロー</span><span data-lang="zh-Hans">英雄</span><span data-lang="zh-Hant">英雄</span><span data-lang="es">héroes</span><span data-lang="pt">heróis</span><span data-lang="de">Helden</span><span data-lang="fr">héros</span></div>
+      <div class="label"><span class="cube" aria-hidden="true"></span><span data-lang="en">heroes</span><span data-lang="ko">영웅</span><span data-lang="ja">ヒーロー</span><span data-lang="zh-Hans">英雄</span><span data-lang="zh-Hant">英雄</span><span data-lang="es">héroes</span><span data-lang="pt">heróis</span><span data-lang="de">Helden</span><span data-lang="fr">héros</span></div>
       <h2 data-lang="en">Four heroes, four ways to fight</h2>
       <h2 data-lang="ko">네 영웅, 네 가지 싸움법</h2>
       <h2 data-lang="ja">4人のヒーロー、4つの戦い方</h2>
@@ -282,7 +147,7 @@
 
   <section class="block" id="anywhere">
     <div class="shell">
-      <div class="label"><span class="num">§ 04</span><span data-lang="en">play anywhere</span><span data-lang="ko">어디서나</span><span data-lang="ja">どこでも</span><span data-lang="zh-Hans">随时随地</span><span data-lang="zh-Hant">隨時隨地</span><span data-lang="es">en cualquier lugar</span><span data-lang="pt">em qualquer lugar</span><span data-lang="de">überall</span><span data-lang="fr">partout</span></div>
+      <div class="label"><span class="cube" aria-hidden="true"></span><span data-lang="en">play anywhere</span><span data-lang="ko">어디서나</span><span data-lang="ja">どこでも</span><span data-lang="zh-Hans">随时随地</span><span data-lang="zh-Hant">隨時隨地</span><span data-lang="es">en cualquier lugar</span><span data-lang="pt">em qualquer lugar</span><span data-lang="de">überall</span><span data-lang="fr">partout</span></div>
       <h2 data-lang="en">Short, often, anywhere</h2>
       <h2 data-lang="ko">짧게, 자주, 어디서나</h2>
       <h2 data-lang="ja">短く、何度でも、どこでも</h2>
@@ -307,7 +172,7 @@
 
   <section class="block" id="contact">
     <div class="shell">
-      <div class="label"><span class="num">§ 05</span><span data-lang="en">contact</span><span data-lang="ko">문의</span><span data-lang="ja">お問い合わせ</span><span data-lang="zh-Hans">联系我们</span><span data-lang="zh-Hant">聯絡我們</span><span data-lang="es">contacto</span><span data-lang="pt">contato</span><span data-lang="de">Kontakt</span><span data-lang="fr">contact</span></div>
+      <div class="label"><span class="cube" aria-hidden="true"></span><span data-lang="en">contact</span><span data-lang="ko">문의</span><span data-lang="ja">お問い合わせ</span><span data-lang="zh-Hans">联系我们</span><span data-lang="zh-Hant">聯絡我們</span><span data-lang="es">contacto</span><span data-lang="pt">contato</span><span data-lang="de">Kontakt</span><span data-lang="fr">contact</span></div>
       <h2 data-lang="en">Questions, bugs or ideas? Email us.</h2>
       <h2 data-lang="ko">질문, 버그, 의견은 이메일로 보내 주세요.</h2>
       <h2 data-lang="ja">質問・不具合・ご意見はメールでどうぞ。</h2>
@@ -346,7 +211,7 @@
 
   <section class="block" id="faq">
     <div class="shell">
-      <div class="label"><span class="num">§ 06</span><span data-lang="en">faq</span><span data-lang="ko">자주 묻는 질문</span><span data-lang="ja">よくある質問</span><span data-lang="zh-Hans">常见问题</span><span data-lang="zh-Hant">常見問題</span><span data-lang="es">preguntas frecuentes</span><span data-lang="pt">perguntas frequentes</span><span data-lang="de">Häufige Fragen</span><span data-lang="fr">questions fréquentes</span></div>
+      <div class="label"><span class="cube" aria-hidden="true"></span><span data-lang="en">faq</span><span data-lang="ko">자주 묻는 질문</span><span data-lang="ja">よくある質問</span><span data-lang="zh-Hans">常见问题</span><span data-lang="zh-Hant">常見問題</span><span data-lang="es">preguntas frecuentes</span><span data-lang="pt">perguntas frequentes</span><span data-lang="de">Häufige Fragen</span><span data-lang="fr">questions fréquentes</span></div>
 
       <details id="cloud">
         <summary><span data-lang="en">Will I lose my progress if I change phones?</span><span data-lang="ko">휴대폰을 바꾸면 진행 상황이 사라지나요?</span><span data-lang="ja">機種変更すると進行状況は消えますか？</span><span data-lang="zh-Hans">换手机后进度会丢失吗？</span><span data-lang="zh-Hant">換手機後進度會不見嗎？</span><span data-lang="es">¿Pierdo mi progreso si cambio de teléfono?</span><span data-lang="pt">Perco meu progresso se trocar de celular?</span><span data-lang="de">Verliere ich meinen Fortschritt, wenn ich das Handy wechsle?</span><span data-lang="fr">Est-ce que je perds ma progression si je change de téléphone ?</span></summary>
@@ -436,7 +301,7 @@
 
   <section class="block" id="privacy">
     <div class="shell">
-      <div class="label"><span class="num">§ 07</span><span data-lang="en">privacy</span><span data-lang="ko">개인정보</span><span data-lang="ja">プライバシー</span><span data-lang="zh-Hans">隐私</span><span data-lang="zh-Hant">隱私</span><span data-lang="es">privacidad</span><span data-lang="pt">privacidade</span><span data-lang="de">Datenschutz</span><span data-lang="fr">confidentialité</span></div>
+      <div class="label"><span class="cube" aria-hidden="true"></span><span data-lang="en">privacy</span><span data-lang="ko">개인정보</span><span data-lang="ja">プライバシー</span><span data-lang="zh-Hans">隐私</span><span data-lang="zh-Hant">隱私</span><span data-lang="es">privacidad</span><span data-lang="pt">privacidade</span><span data-lang="de">Datenschutz</span><span data-lang="fr">confidentialité</span></div>
       <p data-lang="en" class="muted" style="margin:0 0 14px">What the game collects, why, and the choices you have.</p>
       <p data-lang="ko" class="muted" style="margin:0 0 14px">게임이 무엇을 왜 수집하는지, 어떤 선택을 할 수 있는지 적어 두었어요.</p>
       <p data-lang="ja" class="muted" style="margin:0 0 14px">ゲームが何をなぜ収集するのか、どんな選択ができるのかをまとめています。</p>
@@ -446,7 +311,7 @@
       <p data-lang="pt" class="muted" style="margin:0 0 14px">O que o jogo coleta, por quê e quais escolhas você tem.</p>
       <p data-lang="de" class="muted" style="margin:0 0 14px">Was das Spiel erfasst, warum und welche Wahl du hast.</p>
       <p data-lang="fr" class="muted" style="margin:0 0 14px">Ce que le jeu collecte, pourquoi, et les choix dont tu disposes.</p>
-      <a class="cta" href="https://rockman0320.github.io/tangledefense-policy/"><span data-lang="en">Privacy policy</span><span data-lang="ko">개인정보처리방침</span><span data-lang="ja">プライバシーポリシー</span><span data-lang="zh-Hans">隐私政策</span><span data-lang="zh-Hant">隱私權政策</span><span data-lang="es">Política de privacidad</span><span data-lang="pt">Política de privacidade</span><span data-lang="de">Datenschutzerklärung</span><span data-lang="fr">Politique de confidentialité</span> —&gt;</a>
+      <a class="cta" href="https://rockman0320.github.io/tangledefense-policy/"><span data-lang="en">Privacy policy</span><span data-lang="ko">개인정보처리방침</span><span data-lang="ja">プライバシーポリシー</span><span data-lang="zh-Hans">隐私政策</span><span data-lang="zh-Hant">隱私權政策</span><span data-lang="es">Política de privacidad</span><span data-lang="pt">Política de privacidade</span><span data-lang="de">Datenschutzerklärung</span><span data-lang="fr">Politique de confidentialité</span> ▶</a>
     </div>
   </section>
 </main>

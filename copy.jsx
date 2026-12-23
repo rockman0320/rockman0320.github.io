@@ -4,8 +4,23 @@ const COPY = {
   ko: {
     lang: 'ko',
     brand: { ko: '참새연구소', en: 'SparrowLabs' },
-    nav: { about: 'about', products: 'products', notes: 'notes', contact: 'contact' },
+    guides: [
+      { id: 'games', img: 'knight', name: '아로', role: '용감한 꼬마 기사', label: '게임',
+        title: '블록 왕국에 온 걸 환영해!',
+        line: '나는 꼬마 기사 아로. 여기는 우리 넷이 모험하는 블록 왕국이야. 퍼즐을 풀어 세계를 되살리는 피스 아웃, 성벽을 지키는 탱글 디펜스. 어느 쪽부터 가 볼래?' },
+      { id: 'apps', img: 'pip', name: '핍', role: '해체 로봇', label: '앱',
+        title: '삐빅. 땅속 작업실입니다.',
+        line: '저는 해체 로봇 핍. 이곳에는 휴대폰에서 쓰는 작은 원격·네트워크 도구, Tiny 시리즈 다섯 개가 있습니다. 멀리 있는 컴퓨터를 켜고, 보고, 조작할 수 있습니다. 삑.' },
+      { id: 'about', img: 'adventurer', name: '린', role: '호기심 많은 탐험가', label: '연구소 소개',
+        title: '왜 참새연구소일까? 내가 알아봤어!',
+        line: '탐험가 린이야. 우리를 만든 곳이 궁금해서 더 깊이 내려와 봤지. 여기 적힌 기록을 읽어 줄게.' },
+      { id: 'contact', img: 'kit', name: '킷', role: '보물 사냥꾼 여우', label: '문의',
+        title: '의견은 최고의 보물이지!',
+        line: '보물 사냥꾼 킷이야. 앱이나 게임을 해 봤다면 짧게라도 의견을 들려줘. 버그 제보, 기능 제안, 협업 문의 모두 좋아. 만든 사람이 직접 읽고 답장할 거야.' },
+    ],
     hero: {
+      pick: '누구에게 안내받을까요?',
+      tower: '블록을 눌러 빼내 보세요',
       tagline: 'small tools, small breaks.',
       titleA: '불편함을 덜어 주는 도구,',
       titleB: '잠깐',
@@ -23,7 +38,6 @@ const COPY = {
       ],
     },
     about: {
-      section: 'about',
       paragraphs: [
         '참새는 작지만 어디에나 있고, 사람 곁에 가장 가까이 있는 새입니다. ' +
           '참새연구소도 그 이름처럼 크고 거창한 것보다 일상 가까이에 있는 작은 것을 만듭니다. ' +
@@ -34,20 +48,17 @@ const COPY = {
       ],
     },
     products: {
-      section: 'products',
-      intro: '작은 원격·네트워크 도구인 Tiny 시리즈 다섯 개와 블록 왕국 게임 두 개를 만들고 있습니다. 앞으로도 조금씩 늘려갈 계획입니다.',
-      groups: [
-        { key: 'app', label: 'apps', title: '앱', desc: 'Tiny 시리즈 — 휴대폰에서 쓰는 작은 원격·네트워크 도구' },
-        { key: 'game', label: 'games', title: '게임', desc: '블록 왕국 — 같은 세계에서 펼쳐지는 캐주얼 게임' },
-      ],
+      nextSlot: '다음 블록을 준비하고 있어요',
       items: [
         {
           category: 'app',
           title: 'TinySSH',
+          icon: 'assets/images/tinyssh_icon.png',
+          live: true,
           role: 'for developers · sysadmins',
           status: 'Google Play 출시 · App Store 출시 예정',
           href: 'tinyssh/',
-          link: '지원 페이지 —>',
+          link: '지원 페이지 ▶',
           copy:
             '모바일에서 SSH 터미널에 빠르게 접속할 수 있는 앱. ' +
             '간결한 UI로 서버 연결의 번거로움을 줄였습니다. ' +
@@ -56,10 +67,11 @@ const COPY = {
         {
           category: 'app',
           title: 'TinyRDP',
+          icon: 'tinyrdp/icon.png',
           role: 'for Windows PC users',
           status: '출시 준비 중 · Google Play · App Store',
           href: 'tinyrdp/?lang=ko',
-          link: '지원 페이지 —>',
+          link: '지원 페이지 ▶',
           copy:
             '휴대폰에서 집이나 회사의 Windows PC를 그대로 쓰는 원격 데스크톱(RDP) 앱. ' +
             '처음 접속할 때 PC의 인증서를 기억해 두고 안전하게 연결하며, ' +
@@ -68,10 +80,11 @@ const COPY = {
         {
           category: 'app',
           title: 'TinyVNC',
+          icon: 'tinyvnc/icon.png',
           role: 'for Mac · Linux · Raspberry Pi',
           status: '출시 준비 중 · Google Play · App Store',
           href: 'tinyvnc/?lang=ko',
-          link: '지원 페이지 —>',
+          link: '지원 페이지 ▶',
           copy:
             'Mac, Linux PC, 라즈베리 파이 화면을 휴대폰에서 보고 조작하는 VNC 뷰어. ' +
             'macOS 화면 공유에 바로 연결되고, 데스크톱 크기를 바꿀 수 있는 서버라면 ' +
@@ -80,10 +93,11 @@ const COPY = {
         {
           category: 'app',
           title: 'TinyWOL',
+          icon: 'tinywol/icon.png',
           role: 'for home lab · PC users',
           status: '출시 준비 중 · Google Play · App Store',
           href: 'tinywol/?lang=ko',
-          link: '지원 페이지 —>',
+          link: '지원 페이지 ▶',
           copy:
             '탭 한 번으로 휴대폰에서 집의 컴퓨터를 켜는 Wake-on-LAN 리모컨. ' +
             '등록한 컴퓨터가 켜져 있는지 꺼져 있는지도 한눈에 보여 줍니다.',
@@ -91,10 +105,12 @@ const COPY = {
         {
           category: 'app',
           title: 'TinyScreenShare',
+          icon: 'assets/images/remotehub_icon.png',
+          live: true,
           role: 'for families · helpers',
           status: 'Google Play 출시 · App Store 출시 예정',
           href: 'tinyscreenshare/#ko',
-          link: '지원 페이지 —>',
+          link: '지원 페이지 ▶',
           copy:
             '6자리 번호 하나로 안드로이드 폰 화면을 다른 폰에서 실시간으로 보며 대화하는 앱. ' +
             '계정도 친구 등록도 필요 없습니다. ' +
@@ -103,10 +119,13 @@ const COPY = {
         {
           category: 'game',
           title: 'Piece Out',
+          icon: 'pieceout/icon.png',
+          shots: ['play', 'diorama', 'heroes'].map((n) => `pieceout/shots/ko/${n}.webp`),
+          live: true,
           role: 'for puzzle lovers',
           status: 'Google Play · App Store 출시',
           href: 'pieceout/?lang=ko',
-          link: '게임 소개 —>',
+          link: '게임 소개 ▶',
           copy:
             '3D 블록을 화살표 방향으로 하나씩 빼내는 힐링 퍼즐 게임. ' +
             '12개 테마 월드, 960개 스테이지에서 블록으로 만든 동물과 물건을 해체합니다. ' +
@@ -115,10 +134,12 @@ const COPY = {
         {
           category: 'game',
           title: 'Tangle Defense',
+          icon: 'tangledefense/icon.png',
+          shots: ['battle', 'worlds', 'boss'].map((n) => `tangledefense/shots/ko/${n}.webp`),
           role: 'for idle game fans',
           status: '출시 준비 중 · Google Play · App Store',
           href: 'tangledefense/?lang=ko',
-          link: '게임 소개 —>',
+          link: '게임 소개 ▶',
           copy:
             '영웅이 성벽 위에서 알아서 싸우는 귀여운 복셀 방치형 성 디펜스. ' +
             '보스 카드와 장비로 판마다 다른 빌드를 만들고, 엉킴 마왕에게 빼앗긴 세계를 되찾습니다. ' +
@@ -127,40 +148,35 @@ const COPY = {
       ],
     },
     trust: {
-      section: 'notes',
       intro:
         '아직 초기 단계입니다. 출시 후 사용자 후기, 스크린샷, 데모, ' +
         '커뮤니티 반응을 이 자리에 차근차근 채워나갈 예정입니다.',
       cells: [
-        { k: '// 01 — reviews', v: '앱 다운로드 수 / 사용자 후기 — TBD' },
-        { k: '// 02 — media', v: '스크린샷 및 데모 영상 — TBD' },
-        { k: '// 03 — coverage', v: '언론 노출 · 커뮤니티 반응 — TBD' },
+        { k: 'reviews', v: '앱 다운로드 수 / 사용자 후기 — TBD' },
+        { k: 'media', v: '스크린샷 및 데모 영상 — TBD' },
+        { k: 'coverage', v: '언론 노출 · 커뮤니티 반응 — TBD' },
       ],
     },
     contact: {
-      section: 'contact',
-      titleA: '앱이나 게임을 해 보고,',
-      titleB: '짧게라도 의견을 들려주세요.',
-      paragraph:
-        '버그 제보, 기능 제안, 협업 문의 모두 환영합니다. ' +
-        '한 사람이 운영하는 만큼, 모든 메일을 직접 읽고 답신드립니다.',
       rows: [
         {
-          k: '// email',
+          k: 'email',
           v: 'rockman0320+sparrowlabs@gmail.com',
-          cta: 'mail —>',
+          cta: '메일 쓰기 ▶',
+          href: 'mailto:rockman0320+sparrowlabs@gmail.com',
           disabled: false,
         },
         {
-          k: '// newsletter',
+          k: 'newsletter',
           v: '새 앱 · 게임 출시 알림 — 준비 중',
-          cta: 'subscribe —>',
+          cta: '준비 중',
           disabled: true,
         },
         {
-          k: '// feedback',
+          k: 'feedback',
           v: '앱 내 피드백 폼 또는 이메일로 전달해 주세요.',
-          cta: 'feedback —>',
+          cta: '의견 보내기 ▶',
+          href: 'mailto:rockman0320+sparrowlabs@gmail.com',
           disabled: false,
         },
       ],
@@ -174,8 +190,23 @@ const COPY = {
   en: {
     lang: 'en',
     brand: { ko: 'SparrowLabs', en: '참새연구소' },
-    nav: { about: 'about', products: 'products', notes: 'notes', contact: 'contact' },
+    guides: [
+      { id: 'games', img: 'knight', name: 'Arro', role: 'Brave little knight', label: 'Games',
+        title: 'Welcome to the Block Kingdom!',
+        line: 'I’m Arro, and this is where the four of us go adventuring. Solve puzzles to bring worlds back in Piece Out, or hold the castle wall in Tangle Defense. Where to first?' },
+      { id: 'apps', img: 'pip', name: 'Pip', role: 'Un-builder robot', label: 'Apps',
+        title: 'Beep. This is the workshop.',
+        line: 'I am Pip. Down here we keep the Tiny series: five small remote and network tools for your phone. Wake, view and control computers that are far away. Boop.' },
+      { id: 'about', img: 'adventurer', name: 'Rin', role: 'Curious explorer', label: 'About',
+        title: 'Why a sparrow? I went to find out!',
+        line: 'Rin here, the explorer. I wanted to know who made us, so I climbed down for a look. Here’s what I found written on the wall.' },
+      { id: 'contact', img: 'kit', name: 'Kit', role: 'Treasure-hunting fox', label: 'Contact',
+        title: 'Your thoughts are the best treasure!',
+        line: 'Kit, treasure hunter. Tried an app or a game? Tell us what you think, even briefly. Bugs, ideas and partnerships are all welcome. The person who made it all reads and answers every email.' },
+    ],
     hero: {
+      pick: 'Who should show you around?',
+      tower: 'Tap a block to slide it out',
       tagline: 'small tools, small breaks.',
       titleA: 'Tools for daily frictions,',
       titleB: 'games for a',
@@ -194,7 +225,6 @@ const COPY = {
       ],
     },
     about: {
-      section: 'about',
       paragraphs: [
         'A sparrow is small, but it’s everywhere—the bird that lives closest to people. ' +
           'Like its namesake, SparrowLabs makes small things that sit close to daily life ' +
@@ -206,20 +236,17 @@ const COPY = {
       ],
     },
     products: {
-      section: 'products',
-      intro: 'Five small remote and network tools in the Tiny series, plus two Block Kingdom games—with more to come over time.',
-      groups: [
-        { key: 'app', label: 'apps', title: 'Apps', desc: 'The Tiny series — small remote and network tools for your phone' },
-        { key: 'game', label: 'games', title: 'Games', desc: 'Block Kingdom — casual games set in one shared world' },
-      ],
+      nextSlot: 'Next block in the works',
       items: [
         {
           category: 'app',
           title: 'TinySSH',
+          icon: 'assets/images/tinyssh_icon.png',
+          live: true,
           role: 'for developers · sysadmins',
           status: 'On Google Play · App Store coming soon',
           href: 'tinyssh/',
-          link: 'support —>',
+          link: 'support ▶',
           copy:
             'A mobile SSH terminal app for quick server access. ' +
             'A clean UI removes the friction of getting on a server. ' +
@@ -228,10 +255,11 @@ const COPY = {
         {
           category: 'app',
           title: 'TinyRDP',
+          icon: 'tinyrdp/icon.png',
           role: 'for Windows PC users',
           status: 'Coming soon · Google Play · App Store',
           href: 'tinyrdp/?lang=en',
-          link: 'support —>',
+          link: 'support ▶',
           copy:
             'A small, fast Remote Desktop (RDP) app for using your Windows PC from your phone. ' +
             'It remembers each PC’s certificate for safe connections, ' +
@@ -240,10 +268,11 @@ const COPY = {
         {
           category: 'app',
           title: 'TinyVNC',
+          icon: 'tinyvnc/icon.png',
           role: 'for Mac · Linux · Raspberry Pi',
           status: 'Coming soon · Google Play · App Store',
           href: 'tinyvnc/?lang=en',
-          link: 'support —>',
+          link: 'support ▶',
           copy:
             'A VNC viewer to see and control your Mac, Linux PC or Raspberry Pi from your phone. ' +
             'It works with macOS Screen Sharing out of the box, and on servers that can resize ' +
@@ -252,10 +281,11 @@ const COPY = {
         {
           category: 'app',
           title: 'TinyWOL',
+          icon: 'tinywol/icon.png',
           role: 'for home lab · PC users',
           status: 'Coming soon · Google Play · App Store',
           href: 'tinywol/?lang=en',
-          link: 'support —>',
+          link: 'support ▶',
           copy:
             'A Wake-on-LAN remote that turns on your computers from your phone with one tap, ' +
             'and shows at a glance which of them are on.',
@@ -263,10 +293,12 @@ const COPY = {
         {
           category: 'app',
           title: 'TinyScreenShare',
+          icon: 'assets/images/remotehub_icon.png',
+          live: true,
           role: 'for families · helpers',
           status: 'On Google Play · App Store coming soon',
           href: 'tinyscreenshare/',
-          link: 'support —>',
+          link: 'support ▶',
           copy:
             'Watch an Android phone’s screen live from another phone and talk, with just a 6-digit code. ' +
             'No account, no friend list. ' +
@@ -275,10 +307,13 @@ const COPY = {
         {
           category: 'game',
           title: 'Piece Out',
+          icon: 'pieceout/icon.png',
+          shots: ['play', 'diorama', 'heroes'].map((n) => `pieceout/shots/en/${n}.webp`),
+          live: true,
           role: 'for puzzle lovers',
           status: 'On Google Play · App Store',
           href: 'pieceout/?lang=en',
-          link: 'about the game —>',
+          link: 'about the game ▶',
           copy:
             'A relaxing 3D puzzle game: slide blocks out the way their arrows point, one by one. ' +
             'Take apart animals and objects built from blocks across 12 themed worlds and 960 stages. ' +
@@ -287,10 +322,12 @@ const COPY = {
         {
           category: 'game',
           title: 'Tangle Defense',
+          icon: 'tangledefense/icon.png',
+          shots: ['battle', 'worlds', 'boss'].map((n) => `tangledefense/shots/en/${n}.webp`),
           role: 'for idle game fans',
           status: 'Coming soon · Google Play · App Store',
           href: 'tangledefense/?lang=en',
-          link: 'about the game —>',
+          link: 'about the game ▶',
           copy:
             'A cozy voxel idle castle defense where your hero fights on their own from the wall. ' +
             'Build a new combo every run with boss cards and gear, and win back the worlds taken by the Tangle Lord. ' +
@@ -299,40 +336,35 @@ const COPY = {
       ],
     },
     trust: {
-      section: 'notes',
       intro:
         'Still early days. Once the apps ship, this section will fill up with ' +
         'reviews, screenshots, demos, and community responses.',
       cells: [
-        { k: '// 01 — reviews', v: 'Downloads & user reviews — TBD' },
-        { k: '// 02 — media', v: 'Screenshots & demo videos — TBD' },
-        { k: '// 03 — coverage', v: 'Press · community response — TBD' },
+        { k: 'reviews', v: 'Downloads & user reviews — TBD' },
+        { k: 'media', v: 'Screenshots & demo videos — TBD' },
+        { k: 'coverage', v: 'Press · community response — TBD' },
       ],
     },
     contact: {
-      section: 'contact',
-      titleA: 'Try an app or a game,',
-      titleB: 'and share a thought—even a brief one.',
-      paragraph:
-        'Bug reports, feature requests, partnership inquiries—all welcome. ' +
-        'As a one-person studio, every email is read and replied to personally.',
       rows: [
         {
-          k: '// email',
+          k: 'email',
           v: 'rockman0320+sparrowlabs@gmail.com',
-          cta: 'mail —>',
+          cta: 'mail ▶',
+          href: 'mailto:rockman0320+sparrowlabs@gmail.com',
           disabled: false,
         },
         {
-          k: '// newsletter',
+          k: 'newsletter',
           v: 'New app & game launch alerts — in progress',
-          cta: 'subscribe —>',
+          cta: 'coming soon',
           disabled: true,
         },
         {
-          k: '// feedback',
+          k: 'feedback',
           v: 'Send via the in-app feedback form or email.',
-          cta: 'feedback —>',
+          cta: 'feedback ▶',
+          href: 'mailto:rockman0320+sparrowlabs@gmail.com',
           disabled: false,
         },
       ],

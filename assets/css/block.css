@@ -1,0 +1,169 @@
+/* Block Kingdom theme, shared by the studio home page and the app/game pages.
+   Layout idea: each page is a cross-section of a block world, from sky to grass to soil to stone. */
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@500&family=Jua&family=M+PLUS+Rounded+1c:wght@700&display=swap");
+
+:root {
+  color-scheme: light;
+  --sky: #a9dcff;
+  --sky-2: #c9eaff;
+  --grass: #7cc653;
+  --grass-lit: #a4e06f;
+  --soil: #7d5036;
+  --stone: #4b4f74;
+  --deep: #2b2a4c;
+  --paper: #fff8ea;
+  --paper-2: #f6e7cb;
+  --ink: #2b2a4c;
+  --ink-2: #55526f;
+  --ink-3: #6f6a80;
+  --line: #e2cfa9;
+  --blue: #3466d6;
+  --blue-dk: #2147a0;
+  --orange: #bd4a10;
+  --yellow: #ffd04a;
+  --px: 4px;
+
+  --sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, "Apple SD Gothic Neo", sans-serif;
+  /* Headings use the games' own fonts: Fredoka for Latin, Jua for Korean, M PLUS Rounded for Japanese.
+     Jua has a single weight, so headings stay at 500 to avoid synthetic bold. */
+  --display: "Fredoka", "Jua", "M PLUS Rounded 1c", "Pretendard Variable", -apple-system, "PingFang SC", "PingFang TC", sans-serif;
+
+  --max: 860px;
+  --pad-x: clamp(20px, 4vw, 48px);
+
+  /* Repeating voxel edges, drawn on an 8px grid. */
+  --edge-grass: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='32' shape-rendering='crispEdges'%3E%3Cpath fill='%237cc653' d='M0 0h96v8h-8v8h-8v-8h-16v16h-8v8h-8v-8h-8v-8h-16v8h-8v-8h-8v-8H0z'/%3E%3C/svg%3E");
+  --edge-soil: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='32' shape-rendering='crispEdges'%3E%3Cpath fill='%237d5036' d='M0 0h96v16h-16v-8h-16v8h-8v8h-16v-8h-8v-8h-16v16h-8v-8H0z'/%3E%3C/svg%3E");
+  --edge-stone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='32' shape-rendering='crispEdges'%3E%3Cpath fill='%234b4f74' d='M0 0h96v8h-16v16h-8v-8h-16v-8h-16v8h-8v8h-16v-16H0z'/%3E%3C/svg%3E");
+  --tufts: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='16' shape-rendering='crispEdges'%3E%3Cpath fill='%23a4e06f' d='M0 8h128v8H0zM16 0h8v8h-8zM72 0h16v8H72zM112 0h8v8h-8z'/%3E%3C/svg%3E");
+  --clouds: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='320' shape-rendering='crispEdges'%3E%3Cg fill='%23fff'%3E%3Cpath d='M80 64h32V48h64v16h32v16h16v16H64V80h16zM560 32h48V16h48v16h48v16h16v16H544V48h16zM760 208h32v-16h48v16h48v16h16v16H744v-16h16z'/%3E%3C/g%3E%3Cpath fill='%23dff2ff' d='M64 88h160v8H64zM544 56h176v8H544zM744 232h160v8H744z'/%3E%3C/svg%3E");
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--sky) var(--clouds) 50% 40px repeat-x;
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.65;
+  font-size: 16px;
+}
+html[lang="ko"] body { word-break: keep-all; overflow-wrap: break-word; }
+a { color: inherit; }
+img { max-width: 100%; }
+::selection { background: var(--yellow); color: var(--ink); }
+:focus-visible { outline: 4px solid var(--yellow); outline-offset: 6px; }
+.shell { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad-x); }
+
+/* ---------- Top bar ---------- */
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 20px; padding-bottom: 20px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.mark { width: 40px; height: 40px; flex: none; background: url("../images/sparrow_mark.svg") center / contain no-repeat; }
+.brand-name { font: 500 24px/1 var(--display); }
+.brand-name .en { font: 500 13px/1 var(--sans); color: var(--ink-2); margin-left: 8px; }
+.lang { display: flex; gap: 12px; }
+.lang button, .lang select {
+  font: 500 13px/1 var(--sans); color: var(--ink); background: var(--paper); cursor: pointer;
+  border: 0; border-radius: 0; padding: 8px; box-shadow: 0 -2px 0 var(--ink), 0 2px 0 var(--ink), -2px 0 0 var(--ink), 2px 0 0 var(--ink);
+}
+.lang button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+@media (max-width: 400px) { .brand-name .en { display: none; } }
+
+/* ---------- Buttons and panels: notched pixel outlines ---------- */
+.cta {
+  display: inline-block; margin: var(--px); padding: 9px 14px 11px; white-space: nowrap;
+  font: 500 15px/1.2 var(--sans); color: #fff; background: var(--blue); text-decoration: none;
+  box-shadow: inset 0 -4px 0 var(--blue-dk), 0 calc(-1 * var(--px)) 0 var(--ink), 0 var(--px) 0 var(--ink), calc(-1 * var(--px)) 0 0 var(--ink), var(--px) 0 0 var(--ink);
+}
+.cta:hover { background: #2a59c4; }
+.cta:active { transform: translateY(4px); }
+.cta.off, .cta[aria-disabled="true"] {
+  color: var(--ink-2); background: var(--paper-2); pointer-events: none;
+  box-shadow: 0 -2px 0 var(--ink-3), 0 2px 0 var(--ink-3), -2px 0 0 var(--ink-3), 2px 0 0 var(--ink-3);
+}
+.panel, .items .item, .hero-card, details {
+  background: var(--paper);
+  box-shadow: 0 calc(-1 * var(--px)) 0 var(--ink), 0 var(--px) 0 var(--ink), calc(-1 * var(--px)) 0 0 var(--ink), var(--px) 0 0 var(--ink);
+}
+
+/* ---------- App and game pages ---------- */
+main > .hero { display: flex; gap: 28px; align-items: center; padding-top: 32px; padding-bottom: 72px; }
+.hero > img { width: 120px; height: 120px; flex: none; margin: 4px; background: #1e1c1a; box-shadow: 0 -4px 0 var(--ink), 0 4px 0 var(--ink), -4px 0 0 var(--ink), 4px 0 0 var(--ink); }
+.hero .k { font: 500 15px/1.4 var(--sans); color: var(--blue-dk); }
+.hero h1 { margin: 6px 0 10px; font: 500 48px/1.15 var(--display); }
+.hero p { margin: 0; }
+.stores { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0 -4px; }
+.jump { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 16px; font: 500 15px/1.5 var(--sans); }
+.jump a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.jump a:hover { color: var(--blue-dk); }
+@media (max-width: 560px) {
+  main > .hero { flex-direction: column; align-items: flex-start; gap: 20px; padding-top: 16px; }
+  .hero > img { width: 96px; height: 96px; }
+  .hero h1 { font-size: 36px; }
+}
+
+section.block { position: relative; background: var(--paper); padding: 48px 0; scroll-margin-top: 8px; }
+section.block + section.block { border-top: 4px dashed var(--line); }
+.hero + section.block { padding-top: 88px; }
+.hero + section.block::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -16px; height: 72px;
+  background: var(--tufts) 0 0 repeat-x, var(--edge-grass) 0 40px repeat-x, linear-gradient(var(--grass), var(--grass)) 0 16px / 100% 24px no-repeat;
+}
+.label { font: 500 15px/1.2 var(--sans); color: var(--ink-3); display: flex; gap: 10px; align-items: center; margin-bottom: 14px; }
+.cube { width: 12px; height: 12px; flex: none; background: var(--orange); box-shadow: inset 0 4px 0 #f08a3c; }
+section.block:nth-of-type(3n + 2) .cube { background: var(--blue); box-shadow: inset 0 4px 0 #6f9bf5; }
+section.block:nth-of-type(3n) .cube { background: #3f8f3a; box-shadow: inset 0 4px 0 var(--grass); }
+section.block h2 { margin: 0 0 16px; font: 500 24px/1.4 var(--display); text-wrap: balance; }
+.muted, .lead p { color: var(--ink-2); }
+.lead p { margin: 0; max-width: 680px; }
+.lead p + p { margin-top: 0.8em; }
+.mail { display: inline-block; margin-top: 8px; font-size: clamp(16px, 2.4vw, 19px); font-weight: 600; color: var(--blue); text-underline-offset: 4px; overflow-wrap: anywhere; }
+ul.tips { margin: 14px 0 0; padding-left: 20px; color: var(--ink-2); list-style: square; }
+ul.tips li + li { margin-top: 4px; }
+
+details { margin: 16px 4px; scroll-margin-top: 16px; }
+summary { cursor: pointer; list-style: none; padding: 14px 48px 14px 18px; position: relative; font-weight: 700; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; position: absolute; right: 18px; top: 12px; font: 500 24px/1.2 var(--display); color: var(--blue); }
+details[open] summary::after { content: "-"; }
+details .a { padding: 0 18px 18px; color: var(--ink-2); }
+details .a p { margin: 0; }
+details .a p + p { margin-top: 0.7em; }
+
+.gallery {
+  display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: var(--pad-x);
+  margin: 24px calc(-1 * var(--pad-x)) 0; padding: 8px var(--pad-x) 18px; scrollbar-width: thin;
+}
+.gallery img { flex: none; width: clamp(180px, 26vw, 230px); height: auto; scroll-snap-align: start; background: var(--paper-2); }
+.gallery img, .ipad img, .shots img { box-shadow: 0 -4px 0 var(--ink), 0 4px 0 var(--ink), -4px 0 0 var(--ink), 4px 0 0 var(--ink); }
+.hint, .ipad figcaption { margin: 4px 0 0; font: 500 13px/1.5 var(--sans); color: var(--ink-3); }
+.items, .heroes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin: 24px 4px 4px; }
+.items .item { padding: 18px 20px; }
+.items h3 { margin: 0 0 6px; font-size: 17px; }
+.items p { margin: 0; color: var(--ink-2); font-size: 15px; }
+.items .item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.hero-card { display: flex; gap: 14px; align-items: flex-start; padding: 16px; }
+.hero-card img { width: 96px; height: 96px; flex: none; }
+.hero-card h3 { margin: 4px 0 2px; font: 500 24px/1.2 var(--display); }
+.hero-card .role { font: 500 13px/1.5 var(--sans); color: var(--orange); }
+.hero-card p { margin: 6px 0 0; color: var(--ink-2); font-size: 15px; }
+.ipad { margin: 32px 4px 0; }
+.ipad img { display: block; width: 100%; height: auto; }
+.ipad figcaption { margin-top: 12px; }
+@media (max-width: 640px) { .items, .heroes { grid-template-columns: 1fr; } }
+
+/* ---------- Footer: the stone under everything ---------- */
+footer.shell {
+  position: relative; padding-top: 56px; padding-bottom: 40px;
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+  font: 500 13px/1.6 var(--sans); color: #dcdcf0; background: var(--deep);
+  box-shadow: 0 0 0 100vmax var(--deep); clip-path: inset(0 -100vmax);
+}
+footer a:hover { color: var(--yellow); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

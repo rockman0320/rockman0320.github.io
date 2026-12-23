@@ -1,0 +1,37 @@
+/* Plain documents: privacy policies and text-only support pages.
+   Colours and heading font follow block.css, decoration stays minimal, and dark mode is kept. */
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@500&family=Jua&display=swap");
+
+:root {
+  color-scheme: light dark;
+  --bg: #fff8ea; --ink: #2b2a4c; --soft: #55526f; --line: #e2cfa9; --accent: #3466d6;
+  --sky: #a9dcff; --on-sky: #2b2a4c;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #232240; --ink: #f3f1fa; --soft: #bdbad2; --line: #45436c; --accent: #9dbcff; --sky: #2f3a6b; --on-sky: #f3f1fa; }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.7 "Pretendard Variable", Pretendard, system-ui, -apple-system, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+}
+:lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
+.doc-top { background: var(--sky); color: var(--on-sky); border-bottom: 12px solid #7cc653; box-shadow: inset 0 -4px 0 #a4e06f; }
+.doc-top a {
+  display: flex; align-items: center; gap: 10px; max-width: 760px; margin: 0 auto; padding: 14px 16px 18px;
+  color: inherit; text-decoration: none; font: 500 20px/1 "Fredoka", "Jua", sans-serif;
+}
+.doc-top img { width: 32px; height: 32px; }
+main { max-width: 760px; margin: 0 auto; padding: 40px 16px 64px; }
+h1, h2 { font-family: "Fredoka", "Jua", "Apple SD Gothic Neo", sans-serif; font-weight: 500; }
+h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 4px; }
+h2 { font-size: 1.25rem; line-height: 1.4; margin: 32px 0 8px; }
+.meta { color: var(--soft); margin: 0 0 24px; }
+.lang { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 32px; }
+hr { border: 0; border-top: 4px dashed var(--line); margin: 56px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+th { color: var(--soft); font-weight: 600; }
+a { color: var(--accent); overflow-wrap: anywhere; }
+a:focus-visible { outline: 3px solid #ffd04a; outline-offset: 3px; }
+.wrap { overflow-x: auto; }

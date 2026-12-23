@@ -1,323 +1,60 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&display=swap');
+/* TinySSH pages: the block theme applied to their class names. */
+@import url("block.css");
 
-:root {
-  --bg: #1e1c1a;
-  --surface: #252320;
-  --text: #f7f5f2;
-  --accent: #e8541a;
-  --muted: #b9b2ab;
-  --border: #3a3530;
+:root { --muted: var(--ink-2); }
+img { display: block; }
+.page { min-height: 100vh; display: flex; flex-direction: column; }
+.container { width: min(960px, 100% - 40px); margin: 0 auto; }
+.site-header { padding: 20px 0 8px; }
+.site-header .brand { width: fit-content; margin-bottom: 32px; }
+.brand-title { margin: 0; font: 500 clamp(32px, 6vw, 48px)/1.2 var(--display); }
+.brand-subtitle { margin: 8px 0 0; }
+.section-title, .doc-section h2 { margin: 0 0 12px; font: 500 24px/1.4 var(--display); }
+
+.card, .doc-sidebar, .doc-content, .notice-list {
+  background: var(--paper); padding: 24px; margin: 24px 4px;
+  box-shadow: 0 -4px 0 var(--ink), 0 4px 0 var(--ink), -4px 0 0 var(--ink), 4px 0 0 var(--ink);
 }
+.app-hero { display: flex; align-items: center; gap: 24px; }
+.app-icon { width: 96px; height: 96px; flex: none; background: #1e1c1a; }
+.app-description { margin: 0; color: var(--ink-2); }
 
-* {
-  box-sizing: border-box;
-}
-
-html,
-body {
-  margin: 0;
-  padding: 0;
-  background: radial-gradient(circle at 20% 0%, #29241f 0%, var(--bg) 35%) fixed;
-  color: var(--text);
-  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
-  line-height: 1.6;
-}
-
-a {
-  color: var(--text);
-  text-decoration: none;
-}
-
-img {
-  display: block;
-  max-width: 100%;
-}
-
-.page {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-.container {
-  width: min(1100px, 92%);
-  margin: 0 auto;
-}
-
-.site-header {
-  padding: 28px 0 12px;
-}
-
-.brand-title {
-  margin: 0;
-  font-size: clamp(1.6rem, 2.5vw, 2.4rem);
-  letter-spacing: 0.03em;
-}
-
-.brand-subtitle {
-  margin: 8px 0 0;
-  color: var(--muted);
-}
-
-.section-title {
-  margin: 0 0 16px;
-  font-size: clamp(1.25rem, 2vw, 1.75rem);
-}
-
-.app-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-  margin: 26px 0 44px;
-}
-
-.card {
-  background: linear-gradient(160deg, #27231f 0%, var(--surface) 100%);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 22px;
-  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.25);
-}
-
-.card h3 {
-  margin: 14px 0 8px;
-  font-size: 1.3rem;
-}
-
-.card p {
-  margin: 0 0 18px;
-  color: var(--muted);
-}
-
-.app-icon {
-  width: 74px;
-  height: 74px;
-  border-radius: 14px;
-  background: #161412;
-  border: 1px solid #3b342e;
-  object-fit: cover;
-}
-
-.button-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
+.button-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 .btn {
-  display: inline-block;
-  border: 1px solid var(--accent);
-  color: var(--accent);
-  border-radius: 10px;
-  padding: 10px 14px;
-  font-size: 0.95rem;
-  transition: transform 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+  margin: 4px; padding: 9px 14px 11px; font: 500 15px/1.3 var(--sans); text-decoration: none; color: var(--ink); background: var(--paper);
+  box-shadow: inset 0 -4px 0 var(--paper-2), 0 -4px 0 var(--ink), 0 4px 0 var(--ink), -4px 0 0 var(--ink), 4px 0 0 var(--ink);
 }
-
-.btn:hover {
-  background: var(--accent);
-  color: #130f0d;
-  transform: translateY(-1px);
-}
-
+.btn:hover { background: var(--yellow); }
 .btn.primary {
-  background: var(--accent);
-  color: #130f0d;
-  font-weight: 700;
+  color: #fff; background: var(--blue);
+  box-shadow: inset 0 -4px 0 var(--blue-dk), 0 -4px 0 var(--ink), 0 4px 0 var(--ink), -4px 0 0 var(--ink), 4px 0 0 var(--ink);
 }
+.btn.primary:hover { background: #2a59c4; }
 
-.btn.subtle {
-  border-color: #4a433c;
-  color: var(--text);
+.doc-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 20px; align-items: start; }
+.doc-sidebar { position: sticky; top: 12px; }
+.doc-sidebar h3 { margin: 0 0 10px; font-size: 16px; }
+.doc-sidebar ul, .notice-list ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.doc-sidebar a { color: var(--ink-2); text-decoration: none; }
+.doc-sidebar a:hover, .doc-sidebar a.active { color: var(--blue); font-weight: 700; }
+.doc-section + .doc-section { margin-top: 32px; }
+.doc-section p { margin: 0; color: var(--ink-2); }
+.notice-list li { padding: 14px 0; overflow-wrap: break-word; }
+.notice-list li + li { border-top: 2px dashed var(--line); }
+.notice-list li p { white-space: pre-line; }
+.notice-date { display: block; font-size: 14px; color: var(--ink-3); }
+
+.site-footer { position: relative; margin-top: auto; padding: 40px 0 32px; background: var(--deep); color: #dcdcf0; font-size: 14px; }
+.site-footer::before {
+  content: ""; display: block; position: absolute; left: 0; right: 0; top: 0; height: 32px;
+  background: var(--tufts) 0 -8px repeat-x, var(--edge-grass) repeat-x;
 }
+main.container { padding-bottom: 48px; }
+.site-footer .container { padding-top: 16px; }
 
-.app-hero {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 18px;
-  align-items: center;
-  margin: 20px 0 30px;
-}
-
-.app-description {
-  margin: 8px 0 0;
-  color: var(--muted);
-}
-
-.doc-layout {
-  display: grid;
-  grid-template-columns: 250px minmax(0, 1fr);
-  gap: 18px;
-  margin: 16px 0 36px;
-}
-
-.doc-sidebar {
-  position: sticky;
-  top: 12px;
-  height: fit-content;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 16px;
-}
-
-.doc-sidebar h3 {
-  margin: 0 0 10px;
-  font-size: 1rem;
-}
-
-.doc-sidebar ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 8px;
-}
-
-.doc-sidebar a {
-  color: var(--muted);
-}
-
-.doc-sidebar a:hover,
-.doc-sidebar a.active {
-  color: var(--accent);
-}
-
-.doc-content {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 24px;
-}
-
-.doc-section {
-  margin-bottom: 28px;
-}
-
-.doc-section:last-child {
-  margin-bottom: 0;
-}
-
-.doc-section h2 {
-  margin: 0 0 10px;
-  color: var(--accent);
-  font-size: 1.2rem;
-}
-
-.notice-list {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 22px;
-}
-
-.notice-list ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 12px;
-}
-
-.notice-list li {
-  padding-bottom: 12px;
-  border-bottom: 1px solid #3a342e;
-}
-
-.notice-list li:last-child {
-  border-bottom: 0;
-  padding-bottom: 0;
-}
-
-.notice-date {
-  display: block;
-  color: var(--muted);
-  font-size: 0.92rem;
-  margin-bottom: 4px;
-}
-
-.notice-post {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 24px;
-}
-
-.notice-post h1 {
-  margin-top: 0;
-}
-
-.site-footer {
-  margin-top: auto;
-  border-top: 1px solid #312c27;
-  color: var(--muted);
-  padding: 22px 0;
-  font-size: 0.92rem;
-}
-
-.fade-in {
-  opacity: 0;
-  transform: translateY(8px);
-  animation: fadeInUp 0.55s ease forwards;
-}
-
-.fade-in.delay-1 {
-  animation-delay: 0.12s;
-}
-
-.fade-in.delay-2 {
-  animation-delay: 0.2s;
-}
-
-@keyframes fadeInUp {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@media (max-width: 800px) {
-  .doc-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .doc-sidebar {
-    position: static;
-  }
-}
-
-@media (max-width: 600px) {
-  .container {
-    width: min(100%, 94%);
-  }
-
-  .site-header {
-    padding-top: 20px;
-  }
-
-  .app-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .app-hero {
-    grid-template-columns: 1fr;
-    align-items: start;
-  }
-
-  .app-icon {
-    width: 68px;
-    height: 68px;
-  }
-
-  .doc-content,
-  .notice-list,
-  .notice-post,
-  .card {
-    padding: 18px;
-  }
-
-  .btn {
-    width: 100%;
-    text-align: center;
-  }
+@media (max-width: 700px) {
+  .doc-layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .doc-sidebar { position: static; }
+  .app-hero { flex-direction: column; align-items: flex-start; }
+  .card, .doc-sidebar, .doc-content, .notice-list { padding: 20px; }
 }

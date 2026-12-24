@@ -10,7 +10,7 @@ const COPY = {
         line: '나는 꼬마 기사 아로. 여기는 우리 넷이 모험하는 블록 왕국이야. 퍼즐을 풀어 세계를 되살리는 피스 아웃, 성벽을 지키는 탱글 디펜스. 어느 쪽부터 가 볼래?' },
       { id: 'apps', img: 'pip', name: '핍', role: '해체 로봇', label: '앱',
         title: '삐빅. 땅속 작업실입니다.',
-        line: '저는 해체 로봇 핍. 이곳에는 휴대폰에서 쓰는 작은 원격·네트워크 도구, Tiny 시리즈 다섯 개가 있습니다. 멀리 있는 컴퓨터를 켜고, 보고, 조작할 수 있습니다. 삑.' },
+        line: '저는 해체 로봇 핍. 이곳에는 휴대폰에서 쓰는 작은 원격·네트워크 도구, Tiny 시리즈 다섯 개가 있습니다. 멀리 있는 컴퓨터를 켜고, 보고, 조작할 수 있습니다. 이름을 굴려서 뽑는 구슬뽑기도 있습니다. 삑.' },
       { id: 'about', img: 'adventurer', name: '린', role: '호기심 많은 탐험가', label: '연구소 소개',
         title: '왜 참새연구소일까? 내가 알아봤어!',
         line: '탐험가 린이야. 우리를 만든 곳이 궁금해서 더 깊이 내려와 봤지. 여기 적힌 기록을 읽어 줄게.' },
@@ -117,6 +117,19 @@ const COPY = {
             '“엄마, 거기 버튼 눌러봐”라고 말로만 설명할 필요가 없어집니다. (옛 이름 RemoteHub)',
         },
         {
+          category: 'app',
+          title: '구슬뽑기',
+          icon: 'marblepick/icon.png',
+          role: 'for classrooms · streams · meetups',
+          status: '출시 준비 중 · Google Play · App Store',
+          href: 'marblepick/?lang=ko',
+          link: '지원 페이지 ▶',
+          copy:
+            '이름을 넣으면 유리구슬이 3D 코스를 굴러 내려가 당첨자를 정하는 뽑기 앱. ' +
+            '발표 순서, 당번, 경품 추첨을 다 같이 보면서 정할 수 있습니다. ' +
+            '모든 구슬의 당첨 확률이 같고, 이름은 기기 밖으로 나가지 않습니다.',
+        },
+        {
           category: 'game',
           title: 'Piece Out',
           icon: 'pieceout/icon.png',
@@ -196,7 +209,7 @@ const COPY = {
         line: 'I’m Arro, and this is where the four of us go adventuring. Solve puzzles to bring worlds back in Piece Out, or hold the castle wall in Tangle Defense. Where to first?' },
       { id: 'apps', img: 'pip', name: 'Pip', role: 'Un-builder robot', label: 'Apps',
         title: 'Beep. This is the workshop.',
-        line: 'I am Pip. Down here we keep the Tiny series: five small remote and network tools for your phone. Wake, view and control computers that are far away. Boop.' },
+        line: 'I am Pip. Down here we keep the Tiny series: five small remote and network tools for your phone. Wake, view and control computers that are far away. There is also Marblepick, which picks a name by marble race. Boop.' },
       { id: 'about', img: 'adventurer', name: 'Rin', role: 'Curious explorer', label: 'About',
         title: 'Why a sparrow? I went to find out!',
         line: 'Rin here, the explorer. I wanted to know who made us, so I climbed down for a look. Here’s what I found written on the wall.' },
@@ -303,6 +316,19 @@ const COPY = {
             'Watch an Android phone’s screen live from another phone and talk, with just a 6-digit code. ' +
             'No account, no friend list. ' +
             'No more “Mom, tap that button there.” (Formerly RemoteHub.)',
+        },
+        {
+          category: 'app',
+          title: 'Marblepick',
+          icon: 'marblepick/icon.png',
+          role: 'for classrooms · streams · meetups',
+          status: 'Coming soon · Google Play · App Store',
+          href: 'marblepick/?lang=en',
+          link: 'support ▶',
+          copy:
+            'A name picker where glass marbles race down a 3D course to choose the winner. ' +
+            'Settle who goes first, whose turn it is or who gets the prize while everyone watches. ' +
+            'Every marble has the same chance, and the names stay on your device.',
         },
         {
           category: 'game',

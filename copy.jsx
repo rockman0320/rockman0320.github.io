@@ -7,7 +7,7 @@ const COPY = {
     guides: [
       { id: 'games', img: 'knight', name: '아로', role: '용감한 꼬마 기사', label: '게임',
         title: '블록 왕국에 온 걸 환영해!',
-        line: '나는 꼬마 기사 아로. 여기는 우리 넷이 모험하는 블록 왕국이야. 퍼즐을 풀어 세계를 되살리는 피스 아웃, 성벽을 지키는 탱글 디펜스. 어느 쪽부터 가 볼래?' },
+        line: '나는 꼬마 기사 아로. 여기는 우리 넷이 모험하는 블록 왕국이야. 퍼즐을 풀어 세계를 되살리는 피스 아웃, 성벽을 지키는 탱글 디펜스, 엉킴이 떼 속으로 뛰어드는 탱글 서바이버가 있지. 밤에 여는 달빛 마트와 눈 덮인 마을도 들러 봐. 어디부터 가 볼래?' },
       { id: 'apps', img: 'pip', name: '핍', role: '해체 로봇', label: '앱',
         title: '삐빅. 땅속 작업실입니다.',
         line: '저는 해체 로봇 핍. 이곳에는 휴대폰에서 쓰는 작은 원격·네트워크 도구, Tiny 시리즈 다섯 개가 있습니다. 멀리 있는 컴퓨터를 켜고, 보고, 조작할 수 있습니다. 이름을 굴려서 뽑는 구슬뽑기도 있습니다. 삑.' },
@@ -158,6 +158,48 @@ const COPY = {
             '보스 카드와 장비로 판마다 다른 빌드를 만들고, 엉킴 마왕에게 빼앗긴 세계를 되찾습니다. ' +
             'Piece Out과 같은 블록 왕국 이야기입니다.',
         },
+        {
+          category: 'game',
+          title: 'Tangle Survivor',
+          icon: 'tanglesurvivor/icon.png',
+          shots: ['toys', 'beach', 'park'].map((n) => `tanglesurvivor/shots/${n}.webp`),
+          role: 'for action fans',
+          status: '출시 준비 중 · Google Play',
+          href: 'tanglesurvivor/?lang=ko',
+          link: '지원 페이지 ▶',
+          copy:
+            '몰려오는 엉킴이 떼 속에서 꼬마 기사 아로를 움직이는 서바이버 액션. ' +
+            '공격은 자동이고, 레벨이 오를 때마다 카드를 골라 강해집니다. ' +
+            '성 지키기, 포탈 닫기, 친구 구하기처럼 목표와 지형이 다른 40개 세계가 있습니다.',
+        },
+        {
+          category: 'game',
+          title: '달빛 마트',
+          icon: 'moonlightmart/icon.png',
+          shots: ['shop', 'goods', 'upgrade'].map((n) => `moonlightmart/shots/ko/${n}.webp`),
+          role: 'for cozy puzzlers',
+          status: '출시 준비 중 · Google Play · App Store',
+          href: 'moonlightmart/?lang=ko',
+          link: '지원 페이지 ▶',
+          copy:
+            '밤에 문을 여는 작은 가게의 3D 정리 퍼즐. ' +
+            '동물 손님이 원하는 물건을 골라 벨트가 가득 차기 전에 세 개씩 건네줍니다. ' +
+            '시간제한 없이 60개 레벨을 풀고, 번 코인으로 가게를 꾸밉니다.',
+        },
+        {
+          category: 'game',
+          title: '눈 마을 제설차',
+          icon: 'thawtown/icon.png',
+          shots: ['square', 'station', 'lake'].map((n) => `thawtown/shots/ko/${n}.webp`),
+          role: 'for cozy gamers',
+          status: '출시 준비 중 · Google Play · App Store',
+          href: 'thawtown/?lang=ko',
+          link: '지원 페이지 ▶',
+          copy:
+            '펭귄이 모는 작은 제설차로 눈에 파묻힌 마을을 찾아 주는 포근한 게임. ' +
+            '눈을 녹여 번 동전으로 제설차를 키우고, 집 둘레를 치우면 창문에 불이 켜집니다. ' +
+            '광장부터 등대 언덕까지 다섯 곳을 실패도 시간제한도 없이 치웁니다.',
+        },
       ],
     },
     trust: {
@@ -206,7 +248,7 @@ const COPY = {
     guides: [
       { id: 'games', img: 'knight', name: 'Arro', role: 'Brave little knight', label: 'Games',
         title: 'Welcome to the Block Kingdom!',
-        line: 'I’m Arro, and this is where the four of us go adventuring. Solve puzzles to bring worlds back in Piece Out, or hold the castle wall in Tangle Defense. Where to first?' },
+        line: 'I’m Arro, and this is where the four of us go adventuring. Solve puzzles to bring worlds back in Piece Out, hold the castle wall in Tangle Defense, or dive into the swarm in Tangle Survivor. There is also a shop that opens at night and a village under the snow. Where to first?' },
       { id: 'apps', img: 'pip', name: 'Pip', role: 'Un-builder robot', label: 'Apps',
         title: 'Beep. This is the workshop.',
         line: 'I am Pip. Down here we keep the Tiny series: five small remote and network tools for your phone. Wake, view and control computers that are far away. There is also Marblepick, which picks a name by marble race. Boop.' },
@@ -358,6 +400,48 @@ const COPY = {
             'A cozy voxel idle castle defense where your hero fights on their own from the wall. ' +
             'Build a new combo every run with boss cards and gear, and win back the worlds taken by the Tangle Lord. ' +
             'Set in the same Block Kingdom as Piece Out.',
+        },
+        {
+          category: 'game',
+          title: 'Tangle Survivor',
+          icon: 'tanglesurvivor/icon.png',
+          shots: ['toys', 'beach', 'park'].map((n) => `tanglesurvivor/shots/${n}.webp`),
+          role: 'for action fans',
+          status: 'Coming soon · Google Play',
+          href: 'tanglesurvivor/?lang=en',
+          link: 'support ▶',
+          copy:
+            'A survivor action game where you steer Arro, the little knight, through swarms of tangles. ' +
+            'Attacks are automatic, and every level-up lets you pick a card to grow stronger. ' +
+            'Defend a castle, close portals or rescue friends across 40 worlds, each with its own map.',
+        },
+        {
+          category: 'game',
+          title: 'Moonlight Mart',
+          icon: 'moonlightmart/icon.png',
+          shots: ['shop', 'goods', 'upgrade'].map((n) => `moonlightmart/shots/en/${n}.webp`),
+          role: 'for cozy puzzlers',
+          status: 'Coming soon · Google Play · App Store',
+          href: 'moonlightmart/?lang=en',
+          link: 'support ▶',
+          copy:
+            'A cozy 3D sorting puzzle set in a little shop that opens at night. ' +
+            'Pick what each animal customer wants and hand over three of a kind before the belt fills up. ' +
+            'Play 60 levels with no timer, and spend your coins decorating the shop.',
+        },
+        {
+          category: 'game',
+          title: 'Thawtown',
+          icon: 'thawtown/icon.png',
+          shots: ['square', 'station', 'lake'].map((n) => `thawtown/shots/en/${n}.webp`),
+          role: 'for cozy gamers',
+          status: 'Coming soon · Google Play · App Store',
+          href: 'thawtown/?lang=en',
+          link: 'support ▶',
+          copy:
+            'Dig a buried village out of the snow in a little plow with a penguin at the wheel. ' +
+            'Melt snow into coins to upgrade the plow, and clear around a home to light up its windows. ' +
+            'Five winter places, from the square to the lighthouse, with no timer and no way to lose.',
         },
       ],
     },

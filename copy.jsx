@@ -127,7 +127,7 @@ const COPY = {
           copy:
             '이름을 넣으면 유리구슬이 3D 코스를 굴러 내려가 당첨자를 정하는 뽑기 앱. ' +
             '발표 순서, 당번, 경품 추첨을 다 같이 보면서 정할 수 있습니다. ' +
-            '모든 구슬의 당첨 확률이 같고, 이름은 기기 밖으로 나가지 않습니다.',
+            '모든 구슬의 당첨 확률이 같고, 이름은 개발자에게 보내지 않습니다.',
         },
         {
           category: 'game',
@@ -370,7 +370,7 @@ const COPY = {
           copy:
             'A name picker where glass marbles race down a 3D course to choose the winner. ' +
             'Settle who goes first, whose turn it is or who gets the prize while everyone watches. ' +
-            'Every marble has the same chance, and the names stay on your device.',
+            'Every marble has the same chance, and the names are not sent to us.',
         },
         {
           category: 'game',

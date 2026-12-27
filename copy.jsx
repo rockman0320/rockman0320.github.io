@@ -121,7 +121,7 @@ const COPY = {
           title: '구슬뽑기',
           icon: 'marblepick/icon.png',
           role: 'for classrooms · streams · meetups',
-          status: '출시 준비 중 · Google Play · App Store',
+          status: 'App Store 출시 · Google Play 출시 예정',
           href: 'marblepick/?lang=ko',
           link: '지원 페이지 ▶',
           copy:
@@ -364,7 +364,7 @@ const COPY = {
           title: 'Marblepick',
           icon: 'marblepick/icon.png',
           role: 'for classrooms · streams · meetups',
-          status: 'Coming soon · Google Play · App Store',
+          status: 'On the App Store · Google Play coming soon',
           href: 'marblepick/?lang=en',
           link: 'support ▶',
           copy:

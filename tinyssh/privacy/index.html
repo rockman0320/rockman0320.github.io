@@ -14,7 +14,7 @@
 <main>
   <section id="en">
     <h1>Privacy Policy for TinySSH</h1>
-    <p class="meta">Last updated: December 13, 2026. This policy applies to TinySSH for Android and iOS.</p>
+    <p class="meta">Last updated: December 28, 2026. This policy applies to TinySSH for Android and iOS.</p>
 
     <h2>1. Purpose of Processing Personal Information</h2>
     <p>'TinySSH' (hereinafter referred to as the 'App') processes personal information for the following purposes. The processed personal information will not be used for purposes other than the following, and if the purpose of use is changed, necessary measures such as obtaining separate consent will be implemented.</p>
@@ -22,19 +22,22 @@
     <p><strong>Advertising:</strong> Displaying advertisements and measuring advertisement performance through Google AdMob.</p>
     <h2>2. Period of Processing and Retention of Personal Information</h2>
     <p>The App does not collect or store personal information on any server operated by the developer. The App has no account or sign-up.</p>
-    <p><strong>Server Connection Info:</strong> Server access information entered by the user (host, port, user name, password, private key, passphrase, etc.) is stored only on the user's device, encrypted in the platform's secure storage (iOS Keychain or Android Keystore). It is not included in cloud backups and the developer cannot access it. It is sent only to the server the user chooses to connect to.</p>
+    <p><strong>Server Connection Info:</strong> Server access information entered by the user (host, port, user name, password, private key, passphrase, etc.) is stored on the user's device, encrypted in the platform's secure storage (iOS Keychain or Android Keystore). It is not included in the device's automatic backups and the developer cannot access it. It is sent only to the server the user chooses to connect to, except for the optional cloud backup described below.</p>
+    <p><strong>Cloud Backup (optional):</strong> Versions of the App with a "Cloud backup" switch in the settings can keep a copy of the server list in the user's own cloud: iCloud on iOS, or a hidden folder in the user's Google Drive that only the App uses on Android. The switch is off until the user turns it on. The copy contains each server's display name, host, port, user name, sign-in method, private key label (not the key), tags, favorite mark, order and time of the last change, and the internal IDs of recently deleted servers. Passwords, private keys, passphrases and server host key fingerprints are never included. The copy goes directly from the device to Apple or Google and is stored in the user's own account under their terms; the developer does not receive it and cannot access it.</p>
+    <p><strong>Google Account Access (Android):</strong> The App asks for Google permission only when the user turns on cloud backup, and only for its own hidden folder (the "drive.appdata" permission). It cannot see any other file in Google Drive. Data received from Google is used only to back up and restore the server list. It is not used for advertising and is not sold or passed to anyone else. The App's use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
     <p><strong>Files:</strong> Files the user transfers are stored only in the App's folder on the device.</p>
     <p><strong>Advertising Data:</strong> Data used for advertising is processed by Google according to Google's policies (see section 7).</p>
     <h2>3. Rights and Obligations of Data Subjects</h2>
-    <p>Users can delete saved servers in the App at any time, and can remove all data stored by the App by uninstalling it.</p>
+    <p>Users can delete saved servers in the App at any time, and can remove all data stored by the App on the device by uninstalling it.</p>
+    <p>A cloud backup is kept when the App is uninstalled. To delete it, turn off "Cloud backup" in the App's settings and choose "Delete copy". On Android it can also be deleted in Google Drive's settings under "Manage apps", and the permission can be withdrawn in the Google Account's settings for third-party connections.</p>
     <h2>4. Personal Information Items Processed</h2>
     <p>The App does not ask for sensitive personal information such as names or contact information. The following information may be collected automatically by the Google Mobile Ads SDK (AdMob) while the App is used:</p>
     <p><strong>Items Collected:</strong> Device model, OS version, approximate location derived from the IP address, Advertising Identifier (Android advertising ID; on iOS the IDFA only if you allow tracking when the App asks through Apple's App Tracking Transparency prompt), advertising interaction data, and crash and performance diagnostics of the advertising SDK.</p>
     <p><strong>Method of Collection:</strong> Automatic collection by Google AdMob when advertisements are shown. The App does not use any other analytics service.</p>
     <h2>5. Destruction of Personal Information</h2>
-    <p>Information stored on the device is deleted when the user deletes it in the App or uninstalls the App. If the App is installed again, it starts without any previously saved server information.</p>
+    <p>Information stored on the device is deleted when the user deletes it in the App or uninstalls the App. If the App is installed again, it starts without any previously saved server information, unless the user turns on cloud backup and a copy exists in their own cloud. Deleting a server while cloud backup is on also removes it from the copy at the next backup. The copy stays in the user's cloud until the user deletes it as described in section 3.</p>
     <h2>6. Measures to Ensure the Safety of Personal Information</h2>
-    <p><strong>Data Encryption:</strong> Server access passwords, private keys and passphrases are stored encrypted in the device's secure storage (iOS Keychain, Android Keystore).</p>
+    <p><strong>Data Encryption:</strong> Server access passwords, private keys and passphrases are stored encrypted in the device's secure storage (iOS Keychain, Android Keystore). The optional cloud backup does not contain them. It is sent over an encrypted connection and protected by the user's Apple or Google account.</p>
     <p><strong>Secure Connection:</strong> Connections to the user's servers use the SSH protocol, which encrypts data in transit.</p>
     <h2>7. Matters Concerning Advertising</h2>
     <p>This App uses a third-party advertising network (Google AdMob) to display advertisements. Google may use the information listed in section 4 to provide and measure advertisements. For more details, please refer to the Google Privacy Policy: <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></p>

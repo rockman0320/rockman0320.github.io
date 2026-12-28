@@ -14,13 +14,16 @@
 <main>
   <section id="en">
     <h1>TinyWOL Privacy Policy</h1>
-    <p class="meta">Developer: SparrowLabs · App: TinyWOL (com.sparrowlabs.tinywol) · Effective: December 15, 2026</p>
+    <p class="meta">Developer: SparrowLabs · App: TinyWOL (com.sparrowlabs.tinywol) · Effective: December 29, 2026</p>
     <p class="lang"><a href="#en">English</a><a href="#ko">한국어</a></p>
 
     <p>TinyWOL ("the app") sends Wake-on-LAN magic packets to turn on your computers. This policy explains what information the app handles, why, and the choices you have. The app has no account, does not ask for your name, email address or phone number, and we do not sell personal information.</p>
 
     <h2>1. Information on your device</h2>
-    <p>The devices you add (name, MAC address, broadcast address or host name, ports and optional status-check address) and your settings (theme, packets per wake, watch after wake) are saved only on your device. They are never sent to us or to any server we run.</p>
+    <p>The devices you add (name, MAC address, broadcast address or host name, ports and optional status-check address) and your settings (theme, packets per wake, watch after wake) are saved on your device. None of it is ever sent to us or to any server we run. It leaves your device only as section 2 describes and, if you turn it on, for the cloud backup below.</p>
+
+    <p><strong>Cloud backup (optional):</strong> versions of the app with a CLOUD BACKUP switch in Settings can keep a copy of your device list in your own cloud: iCloud on iOS, or on Android a hidden folder in your Google Drive that only the app uses. The switch is off until you turn it on. The copy contains each device's name, MAC address, broadcast address or host name, ports and status-check address, their order and the time of the last change, and the internal IDs of recently deleted devices. It goes directly from your device to Apple or Google and is stored in your own account under their terms; we do not receive it and cannot access it.</p>
+    <p><strong>Google permission (Android):</strong> the app asks for Google permission only when you turn on cloud backup, and only for its own hidden folder (the "drive.appdata" permission). It cannot see any other file in your Google Drive. Data received from Google is used only to back up and restore your device list; it is not used for advertising and is not sold or passed to anyone else. The app's use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
 
     <h2>2. Network use</h2>
     <p>When you tap WAKE, the app sends a magic packet over UDP to the address you entered. If you set a status check, the app opens a TCP connection to the address and port you entered to see whether the computer answers. These packets go directly from your phone to your own network or the host you chose; we do not receive them.</p>
@@ -32,7 +35,8 @@
     <div class="wrap">
     <table>
       <tr><th>Data</th><th>Purpose</th><th>Shared with</th></tr>
-      <tr><td>Your device list and settings</td><td>Running the app</td><td>Nobody (stays on your device)</td></tr>
+      <tr><td>Your device list and settings</td><td>Running the app</td><td>Nobody</td></tr>
+      <tr><td>Copy of your device list, if you turn on cloud backup</td><td>Backup and restore</td><td>Your own iCloud (Apple) or Google Drive (Google)</td></tr>
       <tr><td>Advertising ID, IP address, device info, ad interactions</td><td>Showing and measuring ads</td><td>Google AdMob</td></tr>
     </table>
     </div>
@@ -41,7 +45,8 @@
     <p>The app is not directed at children under 13, and we do not knowingly collect personal information from them.</p>
 
     <h2>5. Retention and deletion</h2>
-    <p>Everything the app saves is deleted when you delete a device in the app, clear the app's data, or uninstall it. We hold no copy to delete.</p>
+    <p>Everything the app saves on your device is deleted when you delete a device in the app, clear the app's data, or uninstall it. We hold no copy to delete.</p>
+    <p>Deleting a device while cloud backup is on also removes it from the copy at the next backup. The copy itself is kept when you uninstall the app. To delete it, turn off CLOUD BACKUP in Settings and choose DELETE COPY. On Android you can also delete it in Google Drive's settings under "Manage apps", and withdraw the permission in your Google Account's settings for third-party connections.</p>
 
     <h2>6. Changes</h2>
     <p>If this policy changes, we will update this page and its effective date.</p>
@@ -54,13 +59,16 @@
 
   <section id="ko" lang="ko">
     <h1>TinyWOL 개인정보처리방침</h1>
-    <p class="meta">개발자: SparrowLabs · 앱: TinyWOL (com.sparrowlabs.tinywol) · 시행일: 2026년 12월 15일</p>
+    <p class="meta">개발자: SparrowLabs · 앱: TinyWOL (com.sparrowlabs.tinywol) · 시행일: 2026년 12월 29일</p>
     <p class="lang"><a href="#en">English</a><a href="#ko">한국어</a></p>
 
     <p>TinyWOL(이하 "앱")은 Wake-on-LAN 매직 패킷을 보내 컴퓨터를 켜는 앱입니다. 이 방침은 앱이 어떤 정보를 왜 다루는지, 어떤 선택을 할 수 있는지 설명합니다. 앱에는 계정이 없고 이름, 이메일, 전화번호를 묻지 않으며, 개인정보를 판매하지 않습니다.</p>
 
     <h2>1. 기기에 저장되는 정보</h2>
-    <p>추가한 기기(이름, MAC 주소, 브로드캐스트 주소 또는 호스트 이름, 포트, 선택한 상태 확인 주소)와 설정(테마, 깨우기 패킷 수, 깨운 뒤 확인)은 휴대전화 안에만 저장됩니다. 개발자나 개발자가 운영하는 서버로 보내지 않습니다.</p>
+    <p>추가한 기기(이름, MAC 주소, 브로드캐스트 주소 또는 호스트 이름, 포트, 선택한 상태 확인 주소)와 설정(테마, 깨우기 패킷 수, 깨운 뒤 확인)은 휴대전화 안에 저장됩니다. 개발자나 개발자가 운영하는 서버로 보내지 않습니다. 2번의 네트워크 사용과, 직접 켠 경우의 아래 클라우드 백업에만 휴대전화 밖으로 나갑니다.</p>
+
+    <p><strong>클라우드 백업(선택):</strong> 설정에 CLOUD BACKUP 스위치가 있는 버전에서는 기기 목록의 사본을 사용자 본인의 클라우드에 둘 수 있습니다. iOS는 iCloud, Android는 사용자의 Google 드라이브 안에 이 앱만 쓰는 숨은 폴더입니다. 직접 켜기 전에는 꺼져 있습니다. 사본에는 기기마다 이름, MAC 주소, 브로드캐스트 주소 또는 호스트 이름, 포트, 상태 확인 주소, 순서와 마지막으로 고친 시각, 최근 지운 기기의 내부 ID가 들어갑니다. 사본은 휴대전화에서 Apple 또는 Google로 바로 가서 그 회사의 약관에 따라 사용자 본인의 계정에 저장되며, 개발자는 받지 않고 볼 수도 없습니다.</p>
+    <p><strong>Google 권한(Android):</strong> 클라우드 백업을 켤 때만, 이 앱의 숨은 폴더에 대해서만("drive.appdata" 권한) Google 권한을 요청합니다. Google 드라이브의 다른 파일은 볼 수 없습니다. Google에서 받은 데이터는 기기 목록을 백업하고 복원하는 데에만 쓰고, 광고에 쓰거나 팔거나 다른 곳에 넘기지 않습니다. 앱은 Google API에서 받은 정보를 제한적 사용 요건을 포함한 <a href="https://developers.google.com/terms/api-services-user-data-policy?hl=ko">Google API 서비스 사용자 데이터 정책</a>에 따라 사용합니다.</p>
 
     <h2>2. 네트워크 사용</h2>
     <p>WAKE를 누르면 앱은 입력한 주소로 UDP 매직 패킷을 보냅니다. 상태 확인을 설정했다면 입력한 주소와 포트로 TCP 연결을 시도해 컴퓨터가 응답하는지 확인합니다. 이 패킷은 휴대전화에서 사용자의 네트워크나 사용자가 정한 호스트로 바로 가며, 개발자는 받지 않습니다.</p>
@@ -72,7 +80,8 @@
     <div class="wrap">
     <table>
       <tr><th>정보</th><th>목적</th><th>제공 대상</th></tr>
-      <tr><td>기기 목록과 설정</td><td>앱 동작</td><td>없음 (휴대전화에만 저장)</td></tr>
+      <tr><td>기기 목록과 설정</td><td>앱 동작</td><td>없음</td></tr>
+      <tr><td>기기 목록 사본(클라우드 백업을 켠 경우)</td><td>백업과 복원</td><td>사용자 본인의 iCloud(Apple) 또는 Google 드라이브(Google)</td></tr>
       <tr><td>광고 ID, IP 주소, 기기 정보, 광고 반응</td><td>광고 표시와 측정</td><td>Google AdMob</td></tr>
     </table>
     </div>
@@ -81,7 +90,8 @@
     <p>앱은 만 13세 미만 아동을 대상으로 하지 않으며, 아동의 개인정보를 알면서 수집하지 않습니다.</p>
 
     <h2>5. 보관과 삭제</h2>
-    <p>앱이 저장한 정보는 앱에서 기기를 지우거나, 앱 데이터를 삭제하거나, 앱을 삭제하면 함께 지워집니다. 개발자가 따로 가진 사본은 없습니다.</p>
+    <p>앱이 휴대전화에 저장한 정보는 앱에서 기기를 지우거나, 앱 데이터를 삭제하거나, 앱을 삭제하면 함께 지워집니다. 개발자가 따로 가진 사본은 없습니다.</p>
+    <p>클라우드 백업을 켠 상태에서 기기를 지우면 다음 백업 때 사본에서도 지워집니다. 사본 자체는 앱을 삭제해도 남습니다. 지우려면 설정에서 CLOUD BACKUP을 끄면서 DELETE COPY를 고르세요. Android에서는 Google 드라이브 설정의 "앱 관리"에서도 지울 수 있고, Google 계정의 서드 파티 연결 설정에서 권한을 거둘 수 있습니다.</p>
 
     <h2>6. 변경</h2>
     <p>방침이 바뀌면 이 페이지와 시행일을 고칩니다.</p>

@@ -14,12 +14,13 @@
 <main>
   <section id="en">
     <h1>Privacy Policy for TinySSH</h1>
-    <p class="meta">Last updated: December 28, 2026. This policy applies to TinySSH for Android and iOS.</p>
+    <p class="meta">Last updated: December 30, 2026. This policy applies to TinySSH for Android and iOS.</p>
 
     <h2>1. Purpose of Processing Personal Information</h2>
     <p>'TinySSH' (hereinafter referred to as the 'App') processes personal information for the following purposes. The processed personal information will not be used for purposes other than the following, and if the purpose of use is changed, necessary measures such as obtaining separate consent will be implemented.</p>
     <p><strong>Service Provision:</strong> Providing SSH terminal connection, file transfer and system management functions.</p>
     <p><strong>Advertising:</strong> Displaying advertisements and measuring advertisement performance through Google AdMob.</p>
+    <p><strong>Update Check:</strong> Learning whether an update of the App is required, through Google's Firebase Remote Config (versions of the App with this check).</p>
     <h2>2. Period of Processing and Retention of Personal Information</h2>
     <p>The App does not collect or store personal information on any server operated by the developer. The App has no account or sign-up.</p>
     <p><strong>Server Connection Info:</strong> Server access information entered by the user (host, port, user name, password, private key, passphrase, etc.) is stored on the user's device, encrypted in the platform's secure storage (iOS Keychain or Android Keystore). It is not included in the device's automatic backups and the developer cannot access it. It is sent only to the server the user chooses to connect to, except for the optional cloud backup described below.</p>
@@ -34,8 +35,10 @@
     <p>The App does not ask for sensitive personal information such as names or contact information. The following information may be collected automatically by the Google Mobile Ads SDK (AdMob) while the App is used:</p>
     <p><strong>Items Collected:</strong> Device model, OS version, approximate location derived from the IP address, Advertising Identifier (Android advertising ID; on iOS the IDFA only if you allow tracking when the App asks through Apple's App Tracking Transparency prompt), advertising interaction data, and crash and performance diagnostics of the advertising SDK.</p>
     <p><strong>Method of Collection:</strong> Automatic collection by Google AdMob when advertisements are shown. The App does not use any other analytics service.</p>
+    <p><strong>Update Check:</strong> Versions of the App with the update check read Firebase Remote Config when the App starts and when the user returns to it. For this Google receives a random installation ID (it identifies the installation of the App, not the user), the IP address as with any connection, the App and OS version, device model, language, country and time zone. This information is not used for advertising and never contains server information. See <a href="https://firebase.google.com/support/privacy">Privacy and Security in Firebase</a>.</p>
     <h2>5. Destruction of Personal Information</h2>
     <p>Information stored on the device is deleted when the user deletes it in the App or uninstalls the App. If the App is installed again, it starts without any previously saved server information, unless the user turns on cloud backup and a copy exists in their own cloud. Deleting a server while cloud backup is on also removes it from the copy at the next backup. The copy stays in the user's cloud until the user deletes it as described in section 3.</p>
+    <p>The installation ID used for the update check is replaced when the App or its data is deleted. Google keeps the old ID until the developer asks for its deletion, and then removes it within 180 days.</p>
     <h2>6. Measures to Ensure the Safety of Personal Information</h2>
     <p><strong>Data Encryption:</strong> Server access passwords, private keys and passphrases are stored encrypted in the device's secure storage (iOS Keychain, Android Keystore). The optional cloud backup does not contain them. It is sent over an encrypted connection and protected by the user's Apple or Google account.</p>
     <p><strong>Secure Connection:</strong> Connections to the user's servers use the SSH protocol, which encrypts data in transit.</p>

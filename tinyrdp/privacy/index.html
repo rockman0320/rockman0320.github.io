@@ -14,7 +14,7 @@
 <main>
   <section id="en">
     <h1>TinyRDP Privacy Policy</h1>
-    <p class="meta">Developer: SparrowLabs · App: TinyRDP (com.sparrowlabs.tinyrdp) · Effective: December 29, 2026</p>
+    <p class="meta">Developer: SparrowLabs · App: TinyRDP (com.sparrowlabs.tinyrdp) · Effective: December 30, 2026</p>
     <p class="lang"><a href="#en">English</a><a href="#ko">한국어</a></p>
 
     <p>TinyRDP ("the app") connects to your Windows computers with Remote Desktop (RDP). This policy explains what information the app handles, why, and the choices you have. The app has no account, does not ask for your name, email address or phone number, and we do not sell personal information.</p>
@@ -27,6 +27,7 @@
 
     <h2>2. Network use</h2>
     <p>When you tap CONNECT, the app connects directly to the computer you entered using the Remote Desktop Protocol, encrypted with TLS and Network Level Authentication. Your user name and password are sent only to that computer to sign in. The computer's screen and your taps and key presses travel only between your phone and that computer; we do not receive or record them. To show whether a computer is online, the app tries a TCP connection to its address and port. If you set Wake-on-LAN, the app sends a magic packet over UDP to the broadcast address you entered.</p>
+    <p><strong>Update check:</strong> versions of the app with this check read Google's Firebase Remote Config at start and when you return to the app, to learn whether an update is required. For this Google receives a random installation ID (it identifies this installation of the app, not you), your IP address as with any connection, the app and OS version, device model, language, country and time zone. It is not used for advertising and never contains your computer list or passwords. See <a href="https://firebase.google.com/support/privacy">Privacy and Security in Firebase</a>.</p>
 
     <h2>3. Advertising (Google AdMob)</h2>
     <p>The app shows a banner ad. Google AdMob may collect and use your device's advertising ID, IP address, device and app information, and ad interactions to serve, measure and, where allowed, personalize ads. See <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a>. On iOS, the app asks through Apple's App Tracking Transparency prompt before the advertising ID (IDFA) can be used; if you do not allow tracking, it is not used.</p>
@@ -37,6 +38,7 @@
       <tr><th>Data</th><th>Purpose</th><th>Shared with</th></tr>
       <tr><td>Your computer list, passwords you save and settings</td><td>Running the app</td><td>Nobody</td></tr>
       <tr><td>Copy of your computer list, if you turn on cloud backup</td><td>Backup and restore</td><td>Your own iCloud (Apple) or Google Drive (Google)</td></tr>
+      <tr><td>Installation ID, IP address, app and OS version, device model, language, country, time zone</td><td>Checking whether an update is required</td><td>Google Firebase</td></tr>
       <tr><td>Advertising ID, IP address, device info, ad interactions</td><td>Showing and measuring ads</td><td>Google AdMob</td></tr>
     </table>
     </div>
@@ -47,6 +49,7 @@
     <h2>5. Retention and deletion</h2>
     <p>Everything the app saves on your device is deleted when you delete a computer in the app, clear the app's data, or uninstall it. We hold no copy to delete.</p>
     <p>Deleting a computer while cloud backup is on also removes it from the copy at the next backup. The copy itself is kept when you uninstall the app. To delete it, turn off CLOUD BACKUP in Settings and choose DELETE COPY. On Android you can also delete it in Google Drive's settings under "Manage apps", and withdraw the permission in your Google Account's settings for third-party connections.</p>
+    <p>The installation ID used for the update check is replaced when you delete the app or its data. Google keeps the old ID until we ask for its deletion, and then removes it within 180 days.</p>
 
     <h2>6. Changes</h2>
     <p>If this policy changes, we will update this page and its effective date.</p>
@@ -59,7 +62,7 @@
 
   <section id="ko" lang="ko">
     <h1>TinyRDP 개인정보처리방침</h1>
-    <p class="meta">개발자: SparrowLabs · 앱: TinyRDP (com.sparrowlabs.tinyrdp) · 시행일: 2026년 12월 29일</p>
+    <p class="meta">개발자: SparrowLabs · 앱: TinyRDP (com.sparrowlabs.tinyrdp) · 시행일: 2026년 12월 30일</p>
     <p class="lang"><a href="#en">English</a><a href="#ko">한국어</a></p>
 
     <p>TinyRDP(이하 "앱")는 원격 데스크톱(RDP)으로 Windows 컴퓨터에 접속하는 앱입니다. 이 방침은 앱이 어떤 정보를 왜 다루는지, 어떤 선택을 할 수 있는지 설명합니다. 앱에는 계정이 없고 이름, 이메일, 전화번호를 묻지 않으며, 개인정보를 판매하지 않습니다.</p>
@@ -72,6 +75,7 @@
 
     <h2>2. 네트워크 사용</h2>
     <p>CONNECT를 누르면 앱은 입력한 컴퓨터에 원격 데스크톱 프로토콜로 바로 접속하며, TLS와 네트워크 수준 인증(NLA)으로 암호화합니다. 사용자 이름과 비밀번호는 로그인을 위해 그 컴퓨터에만 보냅니다. 컴퓨터 화면과 사용자의 터치·키 입력은 휴대전화와 그 컴퓨터 사이에서만 오가며, 개발자는 받거나 기록하지 않습니다. 컴퓨터가 켜져 있는지 보여 주려고 입력한 주소와 포트로 TCP 연결을 시도합니다. Wake-on-LAN을 설정했다면 입력한 브로드캐스트 주소로 UDP 매직 패킷을 보냅니다.</p>
+    <p><strong>업데이트 확인:</strong> 이 기능이 있는 버전은 앱을 켜거나 다시 열 때 Google의 Firebase Remote Config를 읽어 업데이트가 꼭 필요한지 확인합니다. 이때 Google은 임의로 만든 설치 ID(사용자가 아니라 이 앱 설치를 구분합니다), 접속에 쓰이는 IP 주소, 앱과 OS 버전, 기기 모델, 언어, 국가, 시간대를 받습니다. 광고에 쓰지 않으며 컴퓨터 목록이나 비밀번호는 들어 있지 않습니다. 자세한 내용은 <a href="https://firebase.google.com/support/privacy">Firebase의 개인정보 보호 및 보안</a>을 참고하세요.</p>
 
     <h2>3. 광고 (Google AdMob)</h2>
     <p>앱은 배너 광고를 보여 줍니다. Google AdMob은 광고를 보여 주고 측정하며, 허용된 경우 맞춤 광고를 위해 기기의 광고 ID, IP 주소, 기기·앱 정보, 광고 반응을 수집·이용할 수 있습니다. 자세한 내용은 <a href="https://policies.google.com/technologies/partner-sites?hl=ko">Google 서비스를 사용하는 사이트 또는 앱의 정보 사용 방식</a>을 참고하세요. iOS에서는 광고 ID(IDFA)를 쓰기 전에 Apple의 앱 추적 투명성(ATT) 창으로 허용 여부를 묻고, 허용하지 않으면 쓰지 않습니다.</p>
@@ -82,6 +86,7 @@
       <tr><th>정보</th><th>목적</th><th>제공 대상</th></tr>
       <tr><td>컴퓨터 목록, 저장한 비밀번호, 설정</td><td>앱 동작</td><td>없음</td></tr>
       <tr><td>컴퓨터 목록 사본(클라우드 백업을 켠 경우)</td><td>백업과 복원</td><td>사용자 본인의 iCloud(Apple) 또는 Google 드라이브(Google)</td></tr>
+      <tr><td>설치 ID, IP 주소, 앱·OS 버전, 기기 모델, 언어, 국가, 시간대</td><td>업데이트가 필요한지 확인</td><td>Google Firebase</td></tr>
       <tr><td>광고 ID, IP 주소, 기기 정보, 광고 반응</td><td>광고 표시와 측정</td><td>Google AdMob</td></tr>
     </table>
     </div>
@@ -92,6 +97,7 @@
     <h2>5. 보관과 삭제</h2>
     <p>앱이 휴대전화에 저장한 정보는 앱에서 컴퓨터를 지우거나, 앱 데이터를 삭제하거나, 앱을 삭제하면 함께 지워집니다. 개발자가 따로 가진 사본은 없습니다.</p>
     <p>클라우드 백업을 켠 상태에서 컴퓨터를 지우면 다음 백업 때 사본에서도 지워집니다. 사본 자체는 앱을 삭제해도 남습니다. 지우려면 설정에서 CLOUD BACKUP을 끄면서 DELETE COPY를 고르세요. Android에서는 Google 드라이브 설정의 "앱 관리"에서도 지울 수 있고, Google 계정의 서드 파티 연결 설정에서 권한을 거둘 수 있습니다.</p>
+    <p>업데이트 확인에 쓰는 설치 ID는 앱이나 앱 데이터를 지우면 새로 바뀝니다. Google은 예전 ID를 저희가 삭제를 요청할 때까지 보관하고, 요청하면 180일 안에 지웁니다.</p>
 
     <h2>6. 변경</h2>
     <p>방침이 바뀌면 이 페이지와 시행일을 고칩니다.</p>
